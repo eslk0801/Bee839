@@ -577,6 +577,161 @@
     .squeeze-cover { justify-content: flex-start; border-color: #fff0c4; }
     .squeeze-cover > div:first-child { display: none; }
     .squeeze-cover > div:last-child { margin-top: 30px; padding: 3px 12px; border-radius: 999px; background: rgba(14,19,48,.88); border: 1px solid rgba(255,197,61,.6); color: #ffe7ad; }
+    /* ===== 清晰枱面 ===== */
+    .ct-stage { position: absolute; left: 0; top: 0; transform-origin: 0 0; user-select: none; -webkit-user-select: none; color: #eef2ff; font-weight: 900; }
+    .ct-stage > * { position: absolute; }
+    .ct-felt { inset: 30px 5px 8px; border-radius: 168px; border: 11px solid #252f73;
+      background: radial-gradient(ellipse 80% 55% at 50% 40%, #18a593 0%, #0f7c75 52%, #0a4b53 100%);
+      box-shadow: 0 0 0 2.5px #ffc53d, inset 0 0 0 2px rgba(255,231,163,.5), inset 0 12px 34px rgba(0,0,0,.4), 0 16px 34px rgba(0,0,0,.45); }
+    .ct-felt::after { content: ''; position: absolute; inset: 12px; border-radius: 150px; border: 1.5px dashed rgba(255,231,163,.3); }
+    .ct-stage.land .ct-felt { inset: 24px 8px 6px; }
+    .ct-center { left: 50%; transform: translate(-50%, -50%); text-align: center; opacity: .5; pointer-events: none; white-space: nowrap; }
+    .ct-mark { width: 42px; height: 42px; margin: 0 auto; background: var(--bee-mark) center / contain no-repeat; }
+    .ct-logo { font-size: 19px; letter-spacing: 3px; color: #ffe7a3; line-height: 1.2; }
+    .ct-rule { font-size: 11px; color: #e2fff7; }
+    .ct-stage.land .ct-center { opacity: .28; }
+    .ct-shoe { left: calc(50% + 108px); top: 26px; width: 30px; height: 40px; transform: rotate(12deg); }
+    .ct-shoe i { position: absolute; inset: 0; border-radius: 5px; background: var(--card-back, #2c2478) center / cover; border: 1.5px solid #ffe7a3; box-shadow: 0 3px 6px rgba(0,0,0,.45); }
+    .ct-shoe i:nth-child(1) { transform: translate(-5px, -5px); } .ct-shoe i:nth-child(2) { transform: translate(-2.5px, -2.5px); }
+
+    .ct-cards { display: flex; justify-content: center; align-items: center; }
+    .ct-cards .ct-c + .ct-c { margin-left: var(--ov, 3px); }
+    .ct-cards.crowd .ct-c:not(:last-child) { align-items: flex-start; padding-left: 2px; }
+    .ct-c { flex: none; width: var(--cw, 22px); height: var(--ch, 31px); padding: 0; border: 0; border-radius: calc(var(--cw, 22px) * .15); background: #fffdf6; color: #151b45;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; font-style: normal; box-shadow: 0 2px 5px rgba(0,0,0,.4); }
+    .ct-c b { font-size: calc(var(--cw, 22px) * .56); font-weight: 900; }
+    .ct-c span { font-size: calc(var(--cw, 22px) * .6); }
+    .ct-c.red { color: #d5203a; }
+    .ct-c.back { background: var(--card-back, linear-gradient(135deg, #2c2478, #141a48)) center / cover; border: 1.5px solid #ffe7a3; }
+    .ct-c.hl { box-shadow: 0 0 0 2.5px #ffc53d, 0 0 14px rgba(255,197,61,.95); transform: translateY(-3px); }
+    .ct-c.dim { opacity: .45; }
+    .ct-c.fold { filter: grayscale(1) brightness(.65); }
+    .ct-c.squeeze { cursor: pointer; animation: ct-tap 1.3s ease-in-out infinite; }
+
+    .ct-dealer { left: 50%; top: 3px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 2px; width: 200px; }
+    .ct-dh { display: flex; flex-direction: column; align-items: center; gap: 1px; }
+    .ct-dealer .ct-av { width: 50px; height: 50px; border-radius: 50%; overflow: hidden; border: 2.5px solid #ffc53d; background: radial-gradient(circle at 50% 30%, #4b57b8, #1b2259); }
+    .ct-av img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 50%; }
+    .ct-dname { font-size: 10.5px; padding: 0 8px; border-radius: 999px; background: rgba(12,18,52,.85); white-space: nowrap; margin-top: -5px; position: relative; border: 1px solid rgba(255,231,163,.5); }
+    .ct-dealer .ct-cards { --cw: 38px; --ch: 53px; min-height: 53px; }
+    .ct-dhand:not(:empty) { font-size: 11px; color: #2a1a00; background: #ffd36b; padding: 0 10px; border-radius: 999px; white-space: nowrap; }
+    .ct-dealer.focus .ct-av { box-shadow: 0 0 0 3px #ffc53d, 0 0 18px #ffc53d; }
+    .ct-stage.land .ct-dealer { top: 0; }
+    .ct-stage.land .ct-dealer .ct-av { width: 40px; height: 40px; }
+    .ct-stage.land .ct-dealer .ct-cards { --cw: 35px; --ch: 49px; min-height: 49px; }
+
+    .ct-board { left: 50%; transform: translate(-50%, -50%); display: flex; gap: 4px; --cw: 34px; --ch: 48px; }
+
+    .ct-seats { inset: 0; pointer-events: none; }
+    .ct-pod { position: absolute; transform: translate(-50%, -50%); width: 98px; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px 2px; border-radius: 14px;
+      background: rgba(13,19,54,.86); border: 1.5px solid rgba(255,231,163,.32); box-shadow: 0 4px 10px rgba(0,0,0,.35); pointer-events: auto; transition: box-shadow .2s, opacity .2s; }
+    .ct-stage.land .ct-pod { width: 132px; }
+    .ct-seats.tight .ct-pod { gap: 1px; padding: 2px; }
+    .ct-seats.tight .ct-head .ct-av { width: 25px; height: 25px; }
+    .ct-seats.tight .ct-name { font-size: 9.5px; }
+    .ct-seats.tight .ct-bet { font-size: 10.5px; min-height: 12px; }
+    .ct-seats.tight .ct-cards { --cw: 19px; --ch: 27px; }
+    .ct-seats.tight .ct-st:not(:empty) { font-size: 9px; line-height: 13px; }
+    .ct-head { display: flex; align-items: center; justify-content: center; gap: 4px; width: 100%; }
+    .ct-head .ct-av, .ct-me .ct-av { position: relative; flex: none; width: 32px; height: 32px; border-radius: 50%; background: radial-gradient(circle at 50% 30%, #4b57b8, #1b2259); }
+    .ct-av b { position: absolute; right: -4px; bottom: -3px; min-width: 14px; height: 14px; padding: 0 2px; border-radius: 8px; background: #ffc53d; color: #2a1a00; font-size: 9.5px; line-height: 14px; text-align: center; }
+    .ct-id { display: flex; flex-direction: column; min-width: 0; text-align: left; line-height: 1.2; }
+    .ct-name { font-size: 10.5px; max-width: 56px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ct-stage.land .ct-name { max-width: 88px; }
+    .ct-bet { display: flex; align-items: center; gap: 3px; min-height: 14px; font-size: 11.5px; color: #ffd36b; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .ct-chip { flex: none; width: 11px; height: 11px; border-radius: 50%; background: var(--c); border: 1.5px dashed #fff; }
+    .ct-pod .ct-cards:empty { display: none; }
+    .ct-st:not(:empty) { font-size: 10px; padding: 0 7px; border-radius: 999px; background: rgba(255,255,255,.14); white-space: nowrap; max-width: 96px; overflow: hidden; text-overflow: ellipsis; line-height: 15px; }
+    .ct-stage.land .ct-st:not(:empty) { max-width: 126px; }
+    .ct-pod.ok .ct-st { background: #0f766e; }
+    .ct-pod.win { border-color: #ffc53d; box-shadow: 0 0 0 2px #ffc53d, 0 0 18px rgba(255,197,61,.8); }
+    .ct-pod.win .ct-st { background: #16a34a; font-size: 11px; }
+    .ct-pod.lose .ct-st { background: #b91c1c; font-size: 11px; }
+    .ct-pod.fold { opacity: .7; } .ct-pod.fold .ct-st { background: #475569; }
+    .ct-pod.turn { border-color: #5ff2c8; box-shadow: 0 0 0 2px #5ff2c8, 0 0 16px rgba(95,242,200,.75); }
+    .ct-pod.focus { box-shadow: 0 0 0 3px #ffc53d, 0 0 22px rgba(255,197,61,.95); }
+    .ct-pod.action { cursor: pointer; animation: ct-tap 1s ease-in-out infinite; border-color: #ffc53d; }
+    .ct-pod.action .ct-st { background: #ffc53d; color: #2a1a00; }
+    .ct-pod.empty { background: none; border: 0; box-shadow: none; }
+    .ct-sit { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 86px; height: 66px; border-radius: 16px; border: 2px dashed #ffe7a3; background: rgba(13,19,54,.8); color: #ffe7a3; animation: ct-tap 1.4s ease-in-out infinite; }
+    .ct-sit b { font-size: 22px; line-height: 1; } .ct-sit span { font-size: 12px; }
+
+    .ct-ring { position: absolute; left: -4px; top: -4px; width: calc(100% + 8px); height: calc(100% + 8px); transform: rotate(-90deg); pointer-events: none; }
+    .ct-ring circle { fill: none; stroke: #5ff2c8; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 100; }
+    .ct-ring.timed circle { animation-name: ct-ring; animation-timing-function: linear; animation-fill-mode: forwards; }
+
+    .ct-spots { left: 50%; transform: translate(-50%, -50%); display: flex; gap: 7px; }
+    .ct-spot { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 50%; border: 2px solid var(--c); background: rgba(5,34,44,.55); color: var(--c); line-height: 1.15; }
+    .ct-spot span { font-size: 13.5px; } .ct-spot b { font-size: 8.5px; color: #d7fbf1; opacity: .8; }
+    .ct-spot.on { background: rgba(6,16,40,.92); box-shadow: 0 0 12px var(--c); }
+    .ct-spot.on b { font-size: 11.5px; color: #ffd36b; opacity: 1; }
+    .ct-spot.tap { cursor: pointer; animation: ct-tap 1.3s ease-in-out infinite; }
+    .ct-stage.land .ct-spot { width: 46px; height: 46px; }
+
+    .ct-hero { inset: 0; pointer-events: none; }
+    .ct-hero > * { position: absolute; left: 50%; transform: translate(-50%, -50%); pointer-events: auto; }
+    .ct-hero .ct-cards { --cw: 52px; --ch: 73px; }
+    .ct-stage.land .ct-hero .ct-cards { --cw: 44px; --ch: 62px; }
+    .ct-me { display: flex; align-items: center; gap: 9px; padding: 4px 8px 4px 5px; border-radius: 999px; background: rgba(13,19,54,.92); border: 1.5px solid rgba(255,231,163,.55); white-space: nowrap; }
+    .ct-me .ct-av { width: 38px; height: 38px; }
+    .ct-me .ct-name { font-size: 11.5px; max-width: 110px; } .ct-me .ct-bet { font-size: 13px; }
+    .ct-me .ct-st:not(:empty) { font-size: 13px; line-height: 24px; padding: 0 12px; max-width: 170px; background: rgba(255,255,255,.16); }
+    .ct-me.ok .ct-st { background: #0f766e; }
+    .ct-me.win { border-color: #ffc53d; box-shadow: 0 0 0 2px #ffc53d, 0 0 20px rgba(255,197,61,.85); } .ct-me.win .ct-st { background: #16a34a; }
+    .ct-me.lose .ct-st { background: #b91c1c; } .ct-me.fold .ct-st { background: #475569; }
+    .ct-me.turn { border-color: #5ff2c8; box-shadow: 0 0 0 2px #5ff2c8, 0 0 18px rgba(95,242,200,.8); }
+
+    .ct-bub { display: none; }
+    .ct-bub.on { display: block; position: absolute; padding: 2px 10px; border-radius: 11px; font-size: 11.5px; white-space: nowrap; background: #1b2259; border: 1.5px solid #5ccaff; color: #fff6e4; z-index: 4; animation: ct-pop .25s ease-out; }
+    .ct-pod .ct-bub.on { left: 50%; bottom: calc(100% - 3px); transform: translateX(-50%); }
+    .ct-pod.l .ct-bub.on { left: 1px; transform: none; }
+    .ct-pod.r .ct-bub.on { left: auto; right: 1px; transform: none; }
+    .ct-bub.on.raise { background: #0a4a52; border-color: #ffc53d; color: #ffe7a3; }
+    .ct-bub.on.fold { background: #7a1840; border-color: #ff7f9e; }
+
+    .ct-fx { inset: 0; pointer-events: none; z-index: 6; }
+    .ct-fly { position: absolute; width: 17px; height: 17px; border-radius: 50%; background: var(--c); border: 2.5px dashed #fff; box-shadow: 0 2px 6px rgba(0,0,0,.55); }
+    .ct-float { position: absolute; transform: translate(-50%, -50%); font-size: 19px; white-space: nowrap; text-shadow: 0 2px 4px #000, 0 0 8px #000; animation: ct-float 1.8s ease-out forwards; }
+    .ct-float.win { color: #7dffa8; } .ct-float.lose { color: #ff9a9a; }
+
+    @keyframes ct-tap { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.35); } }
+    @keyframes ct-ring { 0% { stroke-dashoffset: 0; stroke: #5ff2c8; } 65% { stroke: #ffc53d; } 100% { stroke-dashoffset: 100; stroke: #ef4444; } }
+    @keyframes ct-pop { from { opacity: 0; margin-bottom: -6px; } to { opacity: 1; margin-bottom: 0; } }
+    @keyframes ct-float { 0% { opacity: 0; margin-top: 8px; } 15% { opacity: 1; } 75% { opacity: 1; } 100% { opacity: 0; margin-top: -34px; } }
+
+    /* 清晰枱面開住嘅時候：重複嘅面板收起，大掣大字 */
+    .ct-on #hudBetPills, .ct-on #hudMyHand, .ct-on #hudSeatStrip, .ct-on #hudMyBadge, .ct-on #hudSeatPicker,
+    .ct-on #seatPickBanner, .ct-on #uthTurnHud, .ct-on #comboHighlightPill, .ct-on #hudHandRank { display: none !important; }
+    .ct-on #hudResultPill:not(.hidden) { position: fixed; left: 50%; transform: translateX(-50%); bottom: var(--ct-result-bottom, 38%); z-index: 30; max-height: 34vh; overflow: auto; }
+    .ct-on.ct-side #hudResultPill:not(.hidden) { left: var(--ct-result-x); width: var(--ct-result-w); top: var(--ct-result-y); bottom: auto; transform: translateY(-50%); }
+    .ct-on.ct-side #hudResultLines { display: none; }   /* 打橫位細：淨係顯示輸贏，牌面枱上已經睇到 */
+    /* 打橫：限紅／視角掣擺入房間列中間，唔好撞上面兩個座位 */
+    .ct-on.ct-side #hudRoomBar:not(.hidden) ~ #hudTopRow > div:first-child { top: -23px; justify-content: center; gap: 6px; }
+    .ct-on.ct-side #rebuyApprovalBar:not(.hidden) ~ #hudTopRow > div:first-child { top: 3px; justify-content: space-between; }
+    .ct-on #hudTablePrompt { font-size: 12px; }
+    .ct-on #hudResultPill { padding-top: 3px; padding-bottom: 3px; line-height: 1.3; }
+    .ct-on #actionBar button { min-height: 44px; min-width: 72px; font-size: 14px; }
+    /* 下面操作區高度固定：張枱唔會隨住階段忽大忽細 */
+    .ct-on #bottomDock { min-height: 122px; justify-content: center; }
+    .ct-on #tvBottomMsg { min-height: 38px; justify-content: flex-end; }
+    @media (max-height: 500px) and (orientation: landscape) {
+      .ct-on #tvBottomMsg { min-height: 24px; justify-content: flex-end; margin-top: -24px; margin-bottom: 1px; position: relative; z-index: 6; }
+      .ct-on #hudTablePrompt { font-size: 10.5px; padding-top: 0; padding-bottom: 0; }
+      .ct-on #bottomDock { min-height: 0; padding-top: 3px; padding-bottom: 4px; }
+      .ct-on #chipRack .chip-btn { width: 30px; height: 30px; font-size: 9.5px; }
+      .ct-on #actionBar button { min-height: 34px; font-size: 12.5px; padding-top: 2px; padding-bottom: 2px; }
+    }
+    /* 限紅同視角掣浮喺枱兩邊角，唔佔高度 */
+    .ct-on #hudTopRow { position: relative; height: 0; padding: 0; z-index: 5; }
+    .ct-on #hudTopRow > div:first-child { position: absolute; left: 6px; right: 6px; top: 3px; justify-content: space-between; flex-wrap: nowrap; }
+    /* 矮機：提示浮喺枱底，掣收細，張枱大返啲 */
+    @media (max-height: 740px) and (orientation: portrait) {
+      .ct-on #tvBottomMsg { min-height: 28px; justify-content: flex-end; margin-top: -28px; margin-bottom: 2px; position: relative; z-index: 6; }
+      .ct-on #hudTablePrompt { font-size: 11px; padding-top: 1px; padding-bottom: 1px; }
+      .ct-on #bottomDock { min-height: 92px; padding-top: 4px; padding-bottom: 6px; gap: 3px; }
+      .ct-on #chipRack .chip-btn { width: 30px; height: 30px; font-size: 9.5px; }
+      .ct-on #actionBar button { min-height: 36px; font-size: 13px; padding-top: 3px; padding-bottom: 3px; }
+    }
 </style>
 </head>
 <body>
@@ -1019,11 +1174,12 @@
       </div>
 
       <!-- ULTRA-SLIM TOP STATUS BAR (NEVER BLOCKS 3D DEALER OR CHAIRS!) -->
-      <div class="pointer-events-none px-2 pt-1 flex flex-col items-center gap-1">
+      <div id="hudTopRow" class="pointer-events-none px-2 pt-1 flex flex-col items-center gap-1">
         <div class="flex items-center gap-1.5 flex-wrap justify-center">
           <button id="hudLimitsPill" type="button" class="pointer-events-auto px-2 py-1 min-h-[26px] rounded-full bg-black/70 border border-emerald-400/50 text-[10px] font-black text-emerald-200 shadow hover:bg-emerald-950/80 transition" title="莊家可點擊修改投注上下限">
             🏷️ $10–$500
           </button>
+          <button id="btnViewSwap" type="button" class="hidden pointer-events-auto px-2.5 py-1 min-h-[26px] rounded-full bg-black/70 border border-amber-400/50 text-[10px] font-black text-amber-100 shadow"></button>
           <span id="hudHandRank" class="hidden px-2 py-0.5 rounded-full bg-emerald-600/90 text-white text-[11px] font-black shadow"></span>
         </div>
         <div id="hudSeatBoard" class="hidden"></div>
@@ -1046,16 +1202,7 @@
     </div>
 
     <!-- 2D TOP-DOWN GLOBAL OVERVIEW TABLE (俯瞰全局 2D 畫面 · 望晒全枱發生緊乜事) -->
-    <div id="table2DOverlay" class="hidden pointer-events-auto flex-1 w-full max-w-3xl mx-auto px-2 py-1 flex flex-col items-center justify-center min-h-0 overflow-y-auto">
-      <div class="t2d-oval w-full px-4 py-4 sm:px-6 sm:py-5 flex flex-col items-center justify-between gap-3">
-        <!-- TOP: DEALER ZONE + COMMUNITY BOARD -->
-        <div id="t2dDealerBox" class="flex flex-col items-center gap-1.5"></div>
-        <!-- MIDDLE: COMMUNITY BOARD (UTH) OR TABLE WATERMARK -->
-        <div id="t2dBoardBox" class="flex items-center justify-center gap-1.5 flex-wrap"></div>
-        <!-- BOTTOM ARC: ALL SEATED PLAYERS (AVATARS, BETS, STATUS & CARDS!) -->
-        <div id="t2dSeatsGrid" class="w-full flex items-stretch justify-center gap-2 flex-wrap"></div>
-      </div>
-    </div>
+    <div id="table2DOverlay" class="hidden pointer-events-auto flex-1 w-full min-h-0 relative overflow-hidden"></div>
 
     <!-- BIG TWO (鋤大D) TOP-DOWN 2D SQUARE CARD TABLE (俯瞰正方形牌檯 · 無分莊閒) -->
     <!-- 3D DICE ROLLING SUSPENSE COUNTDOWN PILL (5 · 4 · 3 · 2 · 1) -->
@@ -1304,8 +1451,8 @@
 
         <div id="rowCamToggle" class="flex items-center justify-between gap-3 px-3.5 py-3 rounded-2xl bg-white/[0.05] border border-white/10">
           <div>
-            <div class="font-black text-amber-100">🗺️ 2D 俯瞰全局視角</div>
-            <div class="text-[11px] text-amber-200/65">關閉為 3D 實景，開啟為 2D 平面全局</div>
+            <div class="font-black text-amber-100">🗺️ 清晰枱面</div>
+            <div class="text-[11px] text-amber-200/65">開：由上面望成張枱；關：3D 實景</div>
           </div>
           <button id="btnCamToggle" type="button" class="shrink-0 min-w-[78px] px-3 py-1.5 rounded-full bg-slate-700 hover:bg-slate-600 text-slate-200 text-xs font-black"><span id="camLbl">OFF · 3D</span></button>
         </div>
@@ -1648,6 +1795,7 @@
         box.style.top = ''; box.style.bottom = '';
         const hud = document.getElementById('tableHud');
         if (!hud || hud.classList.contains('hidden')) return;
+        if (hud.classList.contains('ct-on') && ClearTable.toastY) { box.style.top = ClearTable.toastY + 'px'; box.style.bottom = 'auto'; return; }
         const H = window.innerHeight;
         const shownEl = id => { const e = document.getElementById(id); return e && !e.classList.contains('hidden') && !e.closest('.hidden') && e.getClientRects().length ? e : null; };
         if (hud.classList.contains('tv-table')) {
@@ -1862,7 +2010,7 @@
       big2Unit: 10,
       soloBotCount: 2,
       soloBots: [],
-      viewMode: '3d', // '3d' | '2d'
+      viewMode: (() => { try { return localStorage.getItem('bee839_view') === '3d' ? '3d' : '2d'; } catch (_) { return '2d'; } })(), // '2d'＝清晰枱面 ｜ '3d'＝實景（記住上次揀邊個）
       camMode: 'first',
       tableStage: 'pick_seat', // 'pick_seat' | 'seated'
       seatCount() { return { tcp: 5, uth: 6, sgnn: 7, big2: 4, bj: 5, sicbo: 5, fpc: 5, craps: 5 }[this.activeGame] || 5; },
@@ -4676,7 +4824,7 @@
       outcome(c) { return c > 0 ? ['勝', 'win'] : (c < 0 ? ['負', 'lose'] : ['和', 'idle']); },
       info(s) {
         const g = App.activeGame, isB = this.isBankerView(), mine = s.me && !isB;
-        const o = { bet: 0, status: '', tone: 'idle', cards: '', hand: '', reveal: false };
+        const o = { bet: 0, status: '', tone: 'idle', cards: '', hand: '', reveal: false, list: [], up: false };
         const st = Game[g];
         if (!st) return o;
         const bets = mine ? st.bets : ((g === 'tcp' && st.rBets && st.rBets[s.pid]) || (s.peer && s.peer.bets) || {});
@@ -4691,6 +4839,7 @@
           const h = mine ? st.playerCards : (st.rHands && st.rHands[s.pid]);
           const rev = mine ? st.revealed.size >= 3 : !!(st.rRevealed && st.rRevealed[s.pid]);
           if (h && h.length === 3 && h[0]) {
+            o.list = h; o.up = rev;
             if (rev) { o.cards = h.map(c => this.mini(c)).join(''); o.hand = evalTCP(h).name; }
             else o.cards = this.backs(3);
           }
@@ -4713,7 +4862,7 @@
           const folded = mine ? st.folded : a === 'fold';
           const h = mine ? st.playerCards : (st.rHands && st.rHands[s.pid]);
           const rev = mine ? st.revealed.size >= 2 : !!(st.rRevealed && st.rRevealed[s.pid]);
-          if (h && h.length === 2) o.cards = rev ? h.map(c => this.mini(c)).join('') : this.backs(2);
+          if (h && h.length === 2) { o.list = h; o.up = rev; o.cards = rev ? h.map(c => this.mini(c)).join('') : this.backs(2); }
           const board = (st.board || []).slice(0, st.revealedBoard || 0);
           if (rev && h && board.length >= 3) o.hand = evalBest5([...h, ...board]).name;
           if (folded) { o.status = '棄牌'; o.tone = 'fold'; }
@@ -4731,6 +4880,7 @@
           const nn = st.phase === 'nn_done' || st.phase === 'nn_peek';
           if (h.length) {
             const show = nn ? h : h.slice(0, 3);
+            o.list = show; o.up = rev;
             o.cards = rev ? show.map(c => this.mini(c)).join('') : this.backs(show.length);
           }
           if (rev && h.length >= 3) {
@@ -4745,6 +4895,7 @@
           const h = mine ? st.playerCards : ((st.rHands && st.rHands[s.pid]) || []);
           if (st.phase === 'bet' && !st.tableActive) { ready(); return o; }
           if (h && h.length) {
+            o.list = h; o.up = true;
             o.cards = h.map(c => this.mini(c)).join('');
             const v = Game.bjVal(h);
             o.hand = v.bj ? 'BJ' : (v.sum > 21 ? `爆 ${v.sum}` : `${v.sum}點`);
@@ -4772,41 +4923,45 @@
           <div class="sb-foot">${o.bet > 0 ? `<span class="sb-bet">${fmt$(o.bet)}</span>` : ''}<span class="sb-st">${o.reveal ? '👆 開牌' : esc((!banker && o.hand && (o.tone === 'idle' || o.tone === 'ok')) ? o.hand : o.status)}</span></div>
         </div>`;
       },
-      // 荷官／莊家格（閒家視角）：莊家開咗乜牌一眼見到
-      dealerTile() {
+      // 荷官／真人莊家嘅名、頭像同牌（邊張可以見）
+      dealerData() {
         const g = App.activeGame, st = Game[g];
         const bp = Net.connected && Net.bankerId ? Net.peers.get(Net.bankerId) : null;
-        const human = bp && !bp.isBot;
+        const human = !!(bp && !bp.isBot);
         const name = human ? bp.name : '荷官';
         const img = human ? AvatarStudio.getUrl(bp.avatarCfg || bp.avatarIdx || 0) : AvatarStudio.getUrl(AvatarStudio.croupierCfg);
-        let cards = '', hand = '';
+        let cards = [], up = [], hand = '';
         if (st) {
           if (g === 'tcp' && st.phase !== 'bet' && st.dealerCards.length) {
-            const open = i => !(st.phase === 'decide' && i < 2);
-            cards = st.dealerCards.map((c, i) => open(i) && c ? this.mini(c) : this.backs(1)).join('');
+            cards = st.dealerCards; up = cards.map((c, i) => !!c && !(st.phase === 'decide' && i < 2));
             if (st.phase !== 'decide' && st.dealerCards.every(Boolean)) { const e = evalTCP(st.dealerCards); hand = e.name + ((e.cat >= 1 || e.tie[0] >= 12) ? '' : '（不成牌）'); }
           } else if (g === 'uth' && st.stage !== 'bet' && st.dealerCards.length) {
             const open = st.stage === 'done' || st.dealerRevealed;
-            cards = open ? st.dealerCards.map(c => this.mini(c)).join('') : this.backs(2);
+            cards = st.dealerCards; up = cards.map(c => !!(open && c));
             if (open && st.board.length === 5) hand = evalBest5([...st.dealerCards, ...st.board]).name;
           } else if (g === 'sgnn' && st.phase !== 'bet' && st.bankerCards.length) {
-            const open = i => !(st.phase === 'sg_peek' || (st.phase === 'nn_peek' && i >= 3));
-            cards = st.bankerCards.map((c, i) => open(i) ? this.mini(c) : this.backs(1)).join('');
+            cards = st.bankerCards; up = cards.map((c, i) => !(st.phase === 'sg_peek' || (st.phase === 'nn_peek' && i >= 3)));
             const b = st.bankerCards;
             if (st.phase === 'nn_done' && b.length >= 5) hand = evalNN(b).name;
             else if (st.phase === 'sg_done' && b.length >= 3) hand = evalSG(b.slice(0, 3)).name;
           } else if (g === 'bj' && (st.phase !== 'bet' || st.tableActive) && st.dealerCards && st.dealerCards.length) {
             const hide = i => st.phase === 'play' && i === 1 && !Game.bjIsShared();
-            cards = st.dealerCards.map((c, i) => (!c || hide(i)) ? this.backs(1) : this.mini(c)).join('');
+            cards = st.dealerCards; up = cards.map((c, i) => !!c && !hide(i));
             const vis = st.dealerCards.filter((c, i) => c && !hide(i));
             if (vis.length) hand = `${Game.bjVal(vis).sum}點`;
           }
         }
+        return { name, img, cards: Array.from(cards || []), up, hand, human };
+      },
+      // 荷官／莊家格（閒家視角）：莊家開咗乜牌一眼見到
+      dealerTile() {
+        const d = this.dealerData();
+        const cards = d.cards.map((c, i) => d.up[i] ? this.mini(c) : this.backs(1)).join('');
         const focus = World3D.showdownFocus === 'dealer';
         return `<div class="sb-tile sb-dealer${focus ? ' sb-focus' : ''}">
-          <div class="sb-head"><span class="sb-av"><img src="${img}" alt=""><b>莊</b></span><span class="sb-name">${esc(name)}</span></div>
+          <div class="sb-head"><span class="sb-av"><img src="${d.img}" alt=""><b>莊</b></span><span class="sb-name">${esc(d.name)}</span></div>
           <div class="sb-cards">${cards || '<span class="sb-empty">—</span>'}</div>
-          <div class="sb-foot"><span class="sb-st">${esc(hand || (cards ? '未開牌' : '等派牌'))}</span></div>
+          <div class="sb-foot"><span class="sb-st">${esc(d.hand || (cards ? '未開牌' : '等派牌'))}</span></div>
         </div>`;
       },
       tableOn() {
@@ -4825,12 +4980,11 @@
         el.style.setProperty('--n', Math.max(1, tiles.length));
         el.innerHTML = tiles.length ? tiles.join('') : '<div class="sb-wait">等緊閒家入座…</div>';
       },
-      // 下面「你嘅牌」列：大字大牌面，撳牌背就咪牌
-      renderMyHand() {
-        const el = document.getElementById('hudMyHand'); if (!el) return;
+      // 自己嘅牌（閒家＝自己手牌；莊家＝莊家牌）：邊張可以見、而家係乜牌
+      myHand() {
         const g = App.activeGame, banker = this.isBankerView(), st = Game[g];
         let cards = [], shown = () => true, rank = '';
-        if (this.tableOn() && App.tableStage === 'seated' && st) {
+        if (App.tableStage === 'seated' && st) {
           if (g === 'tcp' && st.phase !== 'bet') {
             cards = banker ? st.dealerCards : (st.folded ? [] : st.playerCards);
             shown = i => st.revealed.has(i);
@@ -4851,7 +5005,12 @@
             if (cards.length) { const v = Game.bjVal(cards); rank = v.bj ? 'Blackjack！' : (v.sum > 21 ? `爆 ${v.sum}` : `${v.sum} 點${v.soft ? '（軟）' : ''}`); }
           }
         }
-        cards = (cards || []).filter(Boolean);
+        return { cards: (cards || []).filter(Boolean), shown, rank, banker };
+      },
+      // 下面「你嘅牌」列：大字大牌面，撳牌背就咪牌
+      renderMyHand() {
+        const el = document.getElementById('hudMyHand'); if (!el) return;
+        const { cards, shown, rank, banker } = this.tableOn() ? this.myHand() : { cards: [], shown: () => true, rank: '', banker: false };
         el.classList.toggle('hidden', !cards.length);
         if (!cards.length) { el.innerHTML = ''; return; }
         const anyHidden = cards.some((c, i) => !shown(i));
@@ -4874,6 +5033,8 @@
         if (st && ((g === 'tcp' && st.phase === 'bet') || (g === 'uth' && st.stage === 'bet') || (g === 'sgnn' && st.phase === 'bet') || (g === 'bj' && st.phase === 'bet'))) World3D.seatResults = {};
         document.getElementById('tableHud').classList.toggle('tv-table', this.tableOn());
         this.renderBoard(); this.renderMyHand(); this.renderPicker();
+        document.getElementById('tableHud').classList.toggle('ct-on', ClearTable.active());
+        ClearTable.render();
       }
     };
     document.addEventListener('click', e => {
@@ -4885,6 +5046,360 @@
       if (ps) { Net.pickSeat(Number(ps.dataset.pickSeat)); }
     });
 
+
+    // ================= 清晰枱面（打牌主畫面） =================
+    // 排法跟主流撲克 app：一個固定嘅俯瞰角度，成張枱一眼睇晒；每個人嘅頭像、名、注、牌、狀態就喺自己個位，
+    // 荷官喺上面，自己嘅大牌同注區喺下面。3D 實景仍然可以切換。
+    const ClearTable = {
+      RULES: { tcp: '富貴三寶 · 莊家 Q 高成牌', uth: '德州撲克 · 對莊', sgnn: '三公加牛牛', bj: '廿一點 · Blackjack 賠 3:2' },
+      SPOTS: { tcp: ['sixCard', 'pairPlus', 'ante', 'play'], uth: ['trips', 'ante', 'blind', 'play'], sgnn: ['sg', 'nn'], bj: ['pair', 'main'] },
+      stage: null, size: null, k: 1, game: '',
+      seen: new Map(), tones: new Map(), wagers: new Map(), bubbles: new Map(),
+
+      active() { return App.viewMode === '2d' && !!this.RULES[App.activeGame]; },
+      host() { return document.getElementById('table2DOverlay'); },
+      q(sel) { return this.stage.querySelector(sel); },
+      set(el, html) { if (el._h !== html) { el.innerHTML = html; el._h = html; } },
+
+      build() {
+        const host = this.host();
+        host.innerHTML = `<div class="ct-stage">
+          <div class="ct-felt"></div>
+          <div class="ct-center"><div class="ct-mark"></div><div class="ct-logo">BEE839</div><div class="ct-rule"></div></div>
+          <div class="ct-shoe"><i></i><i></i><i></i></div>
+          <div class="ct-board"></div>
+          <div class="ct-dealer"><div class="ct-dh"></div><div class="ct-cards"></div><div class="ct-dhand"></div></div>
+          <div class="ct-seats"></div>
+          <div class="ct-spots"></div>
+          <div class="ct-hero"><div class="ct-cards"></div><div class="ct-me"></div><div class="ct-bub"></div></div>
+          <div class="ct-fx"></div>
+        </div>`;
+        this.stage = host.firstElementChild;
+        if (window.ResizeObserver) new ResizeObserver(() => { cancelAnimationFrame(this._rz); this._rz = requestAnimationFrame(() => this.render()); }).observe(host);
+      },
+
+      // 固定設計尺寸再等比縮放：任何手機／電腦都係同一個排法，唔會互相遮住
+      fit() {
+        const host = this.host(), W = host.clientWidth, H = host.clientHeight;
+        if (!W || !H) return false;
+        const portrait = W / H < 1.15;
+        const dw = portrait ? 390 : Math.round(Math.min(960, Math.max(760, W / (H / 340))));
+        const dh = portrait ? Math.round(Math.min(660, Math.max(540, H / (W / 390)))) : 340;
+        const k = Math.min(W / dw, H / dh, 1.8);
+        this.size = { W: dw, H: dh, portrait }; this.k = k;
+        const s = this.stage.style;
+        s.width = dw + 'px'; s.height = dh + 'px';
+        s.transform = `translate(${(W - dw * k) / 2}px, ${(H - dh * k) / 2}px) scale(${k})`;
+        this.stage.classList.toggle('land', !portrait);
+        return true;
+      },
+      geo() {
+        const { W, H, portrait } = this.size;
+        return portrait
+          ? { land: false, cx: W / 2, boardY: 196, logoY: 270, spotY: H - 222, heroY: H - 144, meY: H - 66, colX: [52, W - 52], colTop: 34, colBot: H - 248, colBotB: H - 196, topY: 76 }
+          // 橫向夠闊（手機打橫）：注區放喺自己牌左邊，慳返高度
+          : Object.assign({ land: true, cx: W / 2, boardY: 134, logoY: 150, spotX: W / 2, spotY: 186, heroY: 246, meY: 308, colX: [74, W - 74], colTop: 14, colBot: 326, colBotB: 326, topY: 48 },
+              W >= 880 ? { boardY: 140, spotX: W / 2 - 185, spotY: 214, heroY: 214, meY: 280 } : null);
+      },
+      // 座位位置：照座位號由左至右排成 U 形（隔籬位就係隔籬號）。閒家視角自己喺下面正中；莊家視角自己係下面嗰個莊
+      slots(n, hero, mode) {
+        const g = this.geo(), [lx, rx] = g.colX, map = new Map();
+        this.slotH = 999;   // 每格有幾高：唔夠就用緊湊座位
+        const col = (x, list, top, bot) => list.forEach((seat, i) => { const h = (bot - top) / list.length; this.slotH = Math.min(this.slotH, h); map.set(seat, { x, y: top + (i + 0.5) * h }); });
+        const all = Array.from({ length: n }, (_, i) => i + 1);
+        if (mode === 'player' && hero) {
+          const rest = all.slice(hero).concat(all.slice(0, hero - 1));
+          const R = Math.ceil(rest.length / 2);
+          col(rx, rest.slice(0, R).reverse(), g.colTop, g.colBot);
+          col(lx, rest.slice(R), g.colTop, g.colBot);
+        } else {
+          const half = Math.floor(n / 2), bot = mode === 'banker' ? g.colBotB : g.colBot;
+          const L = all.slice(0, half), R = all.slice(n - half);
+          col(lx, mode === 'banker' ? L.slice().reverse() : L, g.colTop, bot);
+          col(rx, mode === 'banker' ? R : R.slice().reverse(), g.colTop, bot);
+          if (n % 2) map.set(all[half], { x: g.cx, y: mode === 'banker' ? g.topY : g.meY - 26 });
+        }
+        return map;
+      },
+
+      card(key, c, up, i, order, extra = '') {
+        const meta = `data-k="${key}" data-i="${i}" data-o="${order}"`;
+        if (!up || !c) return `<i class="ct-c back${extra}" ${meta} data-s="back"></i>`;
+        const red = c.suit === '♥' || c.suit === '♦';
+        const marks = World3D.highlightCardIds;
+        const hl = marks && marks.size ? (marks.has(c.id) ? ' hl' : ' dim') : '';
+        return `<i class="ct-c${red ? ' red' : ''}${hl}${extra}" ${meta} data-s="${c.id || c.rank + c.suit}"><b>${RANK_L[c.rank]}</b><span>${c.suit}</span></i>`;
+      },
+      // 牌多就疊埋少少，唔好撞出個位
+      hand(el, html, cw, avail) {
+        this.set(el, html);
+        const n = el.children.length;
+        const ov = n > 1 ? Math.min(3, Math.floor((avail - n * cw) / (n - 1))) : 0;
+        el.style.setProperty('--ov', ov + 'px');
+        el.classList.toggle('crowd', ov < -3);
+      },
+      chipColor(v) { return v >= 1000 ? '#f97316' : (v >= 500 ? '#ef4444' : (v >= 100 ? '#a855f7' : (v >= 50 ? '#2563eb' : '#64748b'))); },
+      chip(v) { return `<i class="ct-chip" style="--c:${this.chipColor(v)}"></i>`; },
+      ring(turn) {
+        if (!turn) return '';
+        let st = '';
+        if (turn.deadline && turn.duration) {
+          const gone = Math.max(0, turn.duration - (turn.deadline - Date.now()));
+          st = ` style="animation-duration:${turn.duration}ms;animation-delay:-${Math.round(gone / 500) * 500}ms"`;
+        }
+        return `<svg class="ct-ring${st ? ' timed' : ''}" viewBox="0 0 36 36"><circle cx="18" cy="18" r="16" pathLength="100"${st}></circle></svg>`;
+      },
+      // 輪到邊個做決定
+      turnOf(pid, o, mine) {
+        const g = App.activeGame, st = Game[g];
+        if (!st) return null;
+        if (g === 'uth') {
+          if (st.stage === 'bet' || st.stage === 'done') return null;
+          if (st.turnPid === pid) return { deadline: st.turnDeadline, duration: st.turnDuration };
+          return (mine && !Net.connected && !st.lockedPlay && !st.folded) ? {} : null;
+        }
+        if (g === 'bj') return st.phase !== 'bet' && (st.turnPid ? st.turnPid === pid : (mine && st.phase === 'play' && !Game.bjIsShared())) ? {} : null;
+        if (g === 'tcp') return st.phase === 'decide' && (mine ? !st.locked && !st.folded : o.status === '考慮中') ? {} : null;
+        if (g === 'sgnn') return mine && (st.phase === 'sg_peek' || st.phase === 'nn_peek') ? {} : null;
+        return null;
+      },
+
+      render() {
+        const host = this.host();
+        if (!host) return;
+        if (!this.stage) this.build();
+        if (!this.active() || host.classList.contains('hidden') || !this.fit()) return;
+        const g = App.activeGame, st = Game[g], geo = this.geo();
+        if (!st) return;
+        if (this.game !== g) { this.game = g; this.seen.clear(); this.tones.clear(); this.wagers.clear(); this.bubbles.clear(); }
+        const banker = TableView.isBankerView();
+        const pick = !banker && App.tableStage === 'pick_seat';
+        const mode = banker ? 'banker' : (pick ? 'pick' : 'player');
+        const n = App.seatCount();
+        const seats = TableView.seats();
+        const me = seats.find(s => s.me) || null;
+        const hero = mode === 'player' ? ((me && me.seat) || Net.mySeat || 0) : 0;
+        const pos = this.slots(n, hero, mode);
+        const tight = this.slotH < 96;
+        this.q('.ct-seats').classList.toggle('tight', tight);
+        const results = World3D.seatResults || {};
+        const flows = [];
+
+        this.q('.ct-rule').textContent = this.RULES[g];
+        this.q('.ct-center').style.top = geo.logoY + 'px';
+
+        // 荷官／真人莊家（莊家視角嘅「莊」就係下面自己，上面唔使再畫）
+        const dealer = this.q('.ct-dealer');
+        dealer.style.display = banker ? 'none' : '';
+        this.q('.ct-shoe').style.display = '';
+        const d = TableView.dealerData();
+        this.set(dealer.querySelector('.ct-dh'), `<div class="ct-av"><img src="${d.img}" alt=""></div><div class="ct-dname">${d.human ? '👑 莊家 · ' : ''}${esc(d.name)}</div>`);
+        this.hand(dealer.querySelector('.ct-cards'), banker ? '' : d.cards.map((c, i) => this.card('d:' + i, c, d.up[i], i, 99)).join(''), geo.land ? 35 : 38, geo.land ? 200 : 182);
+        this.set(dealer.querySelector('.ct-dhand'), d.hand && !banker ? esc(d.hand) : '');
+        dealer.classList.toggle('focus', World3D.showdownFocus === 'dealer' && d.up.some(Boolean));
+
+        // 德州公牌
+        const board = this.q('.ct-board');
+        board.style.top = geo.boardY + 'px';
+        this.set(board, g === 'uth' && st.stage !== 'bet' && st.board ? st.board.map((c, i) => this.card('b:' + i, c, i < (st.revealedBoard || 0), i, 98)).join('') : '');
+
+        // 其他座位
+        const layer = this.q('.ct-seats');
+        const shown = new Set();
+        const list = pick ? Array.from({ length: n }, (_, i) => seats.find(s => s.seat === i + 1 && !s.me) || { seat: i + 1, empty: true }) : seats.filter(s => banker || !s.me);
+        list.forEach(s => {
+          const at = pos.get(s.seat);
+          if (!at) return;
+          shown.add(String(s.seat));
+          let el = layer.querySelector(`[data-seat="${s.seat}"]`);
+          if (!el) {
+            el = document.createElement('div'); el.dataset.seat = s.seat;
+            el.innerHTML = '<div class="ct-head"></div><div class="ct-cards"></div><div class="ct-st"></div><div class="ct-bub"></div>';
+            layer.appendChild(el);
+          }
+          el.style.left = at.x + 'px'; el.style.top = at.y + 'px';
+          const [head, cards, status, bub] = el.children;
+          el.removeAttribute('data-sb-reveal');
+          if (s.empty) {
+            el.className = 'ct-pod empty';
+            this.set(head, `<button type="button" class="ct-sit" data-pick-seat="${s.seat}"><b>＋</b><span>${s.seat}號 坐低</span></button>`);
+            this.set(cards, ''); status.textContent = ''; bub.textContent = ''; bub.className = 'ct-bub';
+            return;
+          }
+          const o = pick ? { bet: 0, status: '已入座', tone: 'idle', list: [], up: false, hand: '' } : TableView.info(s);
+          const res = results[s.seat];
+          const bet = World3D.settledSeats && World3D.settledSeats.has(s.seat) ? 0 : o.bet;
+          const turn = pick ? null : this.turnOf(s.pid, o, false);
+          const focus = !!(World3D.showdownFocus && World3D.showdownFocus.seat === s.seat) || (banker && World3D.focusSeat === s.seat);
+          const side = at.x < geo.cx * 0.6 ? ' l' : (at.x > geo.cx * 1.4 ? ' r' : '');   // 近邊嘅講嘢泡向入面開
+          el.className = `ct-pod ${o.tone}${side}${turn ? ' turn' : ''}${focus ? ' focus' : ''}${o.reveal ? ' action' : ''}`;
+          if (o.reveal) el.setAttribute('data-sb-reveal', s.pid);
+          this.set(head, `<div class="ct-av">${this.ring(turn)}<img src="${TableView.avatar(s)}" alt=""><b>${s.seat}</b></div>
+            <div class="ct-id"><span class="ct-name">${esc(s.name)}</span><span class="ct-bet">${bet > 0 ? this.chip(bet) + fmt$(bet) : ''}</span></div>`);
+          const order = (s.seat - hero + n) % n;
+          this.hand(cards, (o.list || []).map((c, i) => this.card(`s${s.seat}:${i}`, c, o.up, i, order, o.tone === 'fold' ? ' fold' : '')).join(''), tight ? 19 : 22, geo.land ? 122 : 90);
+          let text = o.status;
+          if (o.reveal) text = '👆 撳開牌';
+          else if (typeof res !== 'number' && o.hand) text = (o.tone === 'idle' || o.tone === 'ok') ? o.hand : `${o.status} · ${o.hand}`;
+          status.textContent = text || '';
+          this.speak(bub, s.seat);
+          if (!pick) flows.push({ key: s.seat, o, bet, res, el, from: head.firstElementChild, betEl: head.querySelector('.ct-bet') });
+        });
+        [...layer.children].forEach(el => { if (!shown.has(el.dataset.seat)) el.remove(); });
+
+        // 自己
+        const heroEl = this.q('.ct-hero'), [hCards, hMe, hBub] = heroEl.children;
+        heroEl.style.display = (pick || (!banker && !me)) ? 'none' : '';
+        hCards.style.top = geo.heroY + 'px'; hMe.style.top = geo.meY + 'px'; hBub.style.top = (geo.heroY - 58) + 'px';
+        let mine = { bet: 0, status: '', tone: 'idle', hand: '' };
+        if (!pick && (banker || me)) {
+          const h = TableView.myHand();
+          if (!banker) mine = TableView.info(me);
+          const turn = banker ? null : this.turnOf(me.pid, mine, true);
+          this.hand(hCards, h.cards.map((c, i) => h.shown(i)
+            ? this.card('me:' + i, c, true, i, 0)
+            : `<button type="button" class="ct-c back squeeze" data-k="me:${i}" data-i="${i}" data-o="0" data-s="back" data-mh-sq="${i}" aria-label="咪第 ${i + 1} 張牌"></button>`).join(''), geo.land ? 44 : 52, 300);
+          let line = h.rank;
+          if (!line) line = banker ? '莊家' : (mine.status || '');
+          if (!banker && typeof results[me.seat] === 'number') line = mine.status;
+          if (!banker && mine.tone === 'fold') line = '棄牌';
+          const hiding = h.cards.some((c, i) => !h.shown(i));
+          if (hiding) line = '撳牌背咪牌';   // 有牌未睇：提佢咪牌行先
+          const cfg = banker ? (App.avatarCfg) : me.cfg;
+          hMe.className = `ct-me ${banker ? 'banker' : (hiding ? 'idle' : mine.tone)}${turn ? ' turn' : ''}`;
+          this.set(hMe, `<div class="ct-av">${this.ring(turn)}<img src="${AvatarStudio.getUrl(cfg || 0)}" alt=""><b>${banker ? '莊' : me.seat}</b></div>
+            <div class="ct-id"><span class="ct-name">${esc(App.nickname)}（你）</span><span class="ct-bet">${fmt$(App.bankroll)}</span></div>
+            <span class="ct-st">${esc(line || '等緊')}</span>`);
+          this.speak(hBub, banker ? 0 : me.seat);
+          if (!banker) flows.push({ key: me.seat, o: mine, bet: mine.bet, res: results[me.seat], el: hMe, from: this.q('.ct-spots'), betEl: this.q('.ct-spots'), hero: true });
+        } else { this.set(hCards, ''); this.set(hMe, ''); }
+
+        // 自己嘅注區（落注階段撳呢度落籌碼）
+        const spots = this.q('.ct-spots');
+        spots.style.top = geo.spotY + 'px';
+        spots.style.left = (geo.spotX || geo.cx) + 'px';
+        let spotHtml = '';
+        if (mode === 'player' && me) {
+          const phase = g === 'uth' ? st.stage : st.phase;
+          const bets = st.bets || {};
+          const betting = phase === 'bet';
+          spotHtml = this.SPOTS[g].filter(k => {
+            if (betting) return k !== 'play';
+            if (bets[k] > 0) return true;
+            return k === 'play' && !st.folded && ((g === 'tcp' && phase === 'decide') || (g === 'uth' && phase !== 'done'));
+          }).map(k => {
+            const [zh, en, col] = (TableView.spotInfo[g] || {})[k] || [k, '', '#fff'];
+            const amt = bets[k] || 0;
+            // 德州嘅加注有倍數揀，唔俾撳圈直接落（免得撳錯一下就 4 倍），用下面啲掣
+            const tap = (betting && !st.locked && k !== 'blind') || (g === 'tcp' && k === 'play' && !amt && !st.locked);
+            return `<button type="button" class="ct-spot${amt ? ' on' : ''}${tap ? ' tap' : ''}"${tap ? ` data-ct-spot="${k}"` : ''} style="--c:${col}"><span>${zh}</span><b>${amt ? fmt$(amt) : (en || '落注')}</b></button>`;
+          }).join('');
+        }
+        this.set(spots, spotHtml);
+
+        // 結果提示放喺自己啲牌上面；短訊息（邊個跟注／開牌）放喺枱中間，唔遮牌
+        const rect = host.getBoundingClientRect(), top = rect.top + (rect.height - this.size.H * this.k) / 2;
+        this.toastY = Math.round(top + (this.size.portrait ? geo.logoY - 18 : 4) * this.k);
+        const anchor = top + (geo.heroY - 44) * this.k;
+        const hud = document.getElementById('tableHud'), put = (k, v) => hud.style.setProperty(k, Math.round(v) + 'px');
+        put('--ct-result-bottom', Math.max(90, window.innerHeight - anchor));
+        // 打橫手機上下冇位：結果框放喺自己副牌左邊，唔遮荷官同公牌
+        const beside = geo.land && this.size.W >= 880;
+        hud.classList.toggle('ct-side', beside);
+        if (beside) {
+          put('--ct-result-x', rect.left + (rect.width - this.size.W * this.k) / 2 + 146 * this.k);
+          put('--ct-result-w', (geo.cx - 125 - 146) * this.k);   // 唔好壓到 5 張牌嗰副
+          put('--ct-result-y', top + geo.heroY * this.k);
+        }
+
+        this.animateCards();
+        flows.forEach(f => this.flow(f));
+      },
+
+      speak(el, seat) {
+        const b = this.bubbles.get(seat);
+        const live = b && b.until > Date.now();
+        el.className = 'ct-bub' + (live ? ' on ' + b.style : '');
+        el.textContent = live ? b.text : '';
+      },
+      bubble(seat, text, style = 'check', holdMs = 3600) {
+        if (style === 'think') return;   // 思考中用頭像光圈表示
+        this.bubbles.set(seat, { text, style, until: Date.now() + holdMs });
+        setTimeout(() => this.render(), holdMs + 40);
+        this.render();
+      },
+      clearBubbles() { if (this.bubbles.size) { this.bubbles.clear(); this.render(); } },
+
+      point(el) {
+        const r = el.getBoundingClientRect(), s = this.stage.getBoundingClientRect();
+        return { x: (r.left + r.width / 2 - s.left) / this.k, y: (r.top + r.height / 2 - s.top) / this.k };
+      },
+      // 新牌由荷官牌靴飛出嚟（照派牌次序）；由牌背變牌面就翻牌
+      animateCards() {
+        const now = new Set(), fresh = [];
+        this.stage.querySelectorAll('.ct-c[data-k]').forEach(el => {
+          const k = el.dataset.k, s = el.dataset.s, prev = this.seen.get(k);
+          now.add(k); this.seen.set(k, s);
+          if (prev === undefined) fresh.push(el);
+          else if (prev === 'back' && s !== 'back' && el.animate) el.animate([{ transform: 'perspective(200px) rotateY(90deg) scale(1.12)' }, { transform: 'none' }], { duration: 320, easing: 'ease-out' });
+        });
+        [...this.seen.keys()].forEach(k => { if (!now.has(k)) this.seen.delete(k); });
+        if (!fresh.length || !this.stage.animate) return;
+        const from = this.point(this.q('.ct-shoe'));
+        fresh.sort((a, b) => (a.dataset.i - b.dataset.i) || (a.dataset.o - b.dataset.o));
+        fresh.forEach((el, n) => {
+          const p = this.point(el);
+          el.animate([
+            { transform: `translate(${from.x - p.x}px, ${from.y - p.y}px) rotate(-20deg) scale(.7)`, opacity: 0 },
+            { opacity: 1, offset: 0.12 },
+            { transform: 'none', opacity: 1 }
+          ], { duration: 330, delay: n * 70, easing: 'cubic-bezier(.2,.8,.3,1)', fill: 'backwards' });
+        });
+      },
+      // 籌碼流向：落注飛去注碼位；輸咗飛去荷官；贏咗由荷官飛返嚟
+      flow(f) {
+        const prevTone = this.tones.get(f.key), prevBet = this.wagers.get(f.key) || 0;
+        this.tones.set(f.key, f.o.tone); this.wagers.set(f.key, f.bet);
+        if (!this.stage.animate || !f.from) return;
+        const house = this.point(this.q('.ct-shoe'));
+        const decided = f.o.tone === 'win' || f.o.tone === 'lose';
+        if (f.bet > prevBet) {
+          const from = f.hero ? { x: this.size.W / 2, y: this.size.H + 10 } : this.point(f.from);
+          const to = this.point(f.betEl);
+          this.fly(from, to, this.chipColor(f.bet - prevBet), 1);
+        }
+        if (decided && prevTone !== f.o.tone && f.bet + prevBet > 0) {
+          const at = this.point(f.betEl);
+          const color = this.chipColor(f.bet || prevBet);
+          if (f.o.tone === 'lose') this.fly(at, house, color, 4);
+          else this.fly(house, at, color, 4);
+          if (typeof f.res === 'number' && f.res !== 0) this.float(`${f.res > 0 ? '+' : '-'}${fmt$(Math.abs(f.res))}`, this.point(f.el), f.res > 0 ? 'win' : 'lose');
+        }
+      },
+      fly(from, to, color, count) {
+        const fx = this.q('.ct-fx');
+        for (let i = 0; i < count; i++) {
+          const el = document.createElement('i');
+          el.className = 'ct-fly'; el.style.setProperty('--c', color);
+          el.style.left = from.x + 'px'; el.style.top = from.y + 'px';
+          fx.appendChild(el);
+          const dx = to.x - from.x, dy = to.y - from.y;
+          const a = el.animate([
+            { transform: 'translate(-50%,-50%)', opacity: 1 },
+            { transform: `translate(calc(-50% + ${dx + (i - 1.5) * 5}px), calc(-50% + ${dy - i * 3}px))`, opacity: 1, offset: 0.82 },
+            { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px))`, opacity: 0 }
+          ], { duration: 650, delay: i * 80, easing: 'cubic-bezier(.35,.7,.3,1)', fill: 'both' });
+          a.onfinish = () => el.remove();
+        }
+      },
+      float(text, at, tone) {
+        const el = document.createElement('b');
+        el.className = 'ct-float ' + tone; el.textContent = text;
+        el.style.left = at.x + 'px'; el.style.top = at.y + 'px';
+        this.q('.ct-fx').appendChild(el);
+        setTimeout(() => el.remove(), 1900);
+      }
+    };
 
     const World3D = {
       scene: null, camera: null, renderer: null,
@@ -5959,7 +6474,7 @@
         const trayPt = { x: 0, z: -4.05 };
         const now = performance.now();
         this.dealWave = 1;
-        if (typeof pNet === 'number') { this.seatResults = this.seatResults || {}; this.seatResults[seatNo] = pNet; TableView.renderBoard(); }
+        if (typeof pNet === 'number') { this.seatResults = this.seatResults || {}; this.seatResults[seatNo] = pNet; TableView.renderBoard(); ClearTable.render(); }
 
         const allSeatChips = (this.seatChipMeshes[seatNo] || []).slice();
         const keptChips = [];
@@ -6566,6 +7081,7 @@
 
       showSeatBubble(seatNo, text, style = 'check', holdMs = 3600) {
         if (!this.scene || !seatNo) return;
+        if (ClearTable.active()) { ClearTable.bubble(seatNo, text, style, holdMs); return; }
         if (!TableView.isBankerView() && App.activeGame !== 'big2' && !TableView.isDice()) return;
         const prev = this.seatBubbles.get(seatNo);
         if (prev) {
@@ -6673,6 +7189,7 @@
       },
 
       clearSeatBubbles() {
+        ClearTable.clearBubbles();
         if (!this.seatBubbles) return;
         this.seatBubbles.forEach(sp => {
           if (this.scene) this.scene.remove(sp);
@@ -7289,7 +7806,7 @@
           }
         }
         if (this.introCam) this.introCam(now);
-        this.renderer.render(this.scene, this.camera);
+        if (!this.renderer.domElement.classList.contains('hidden')) this.renderer.render(this.scene, this.camera);
       }
     };
 
@@ -11514,7 +12031,7 @@
             this.tcp.dealerCards = [null, null, msg.upCard || null];
             this.tcp.revealed = App.squeeze ? new Set() : new Set([0, 1, 2]);
             this.tcp.phase = 'decide'; this.tcp.locked = false;
-            World3D.noMoreBetsWave = 1; World3D.dealWave = 1; Sound.card();  toast('🃏 莊家已派牌！點擊 3D 牌面甩牌', 'gold'); this.render();
+            World3D.noMoreBetsWave = 1; World3D.dealWave = 1; Sound.card();  toast(ClearTable.active() ? '🃏 莊家已派牌！撳自己嘅蓋牌咪牌' : '🃏 莊家已派牌！點擊 3D 牌面甩牌', 'gold'); this.render();
           } else if (msg.act === 'play' || msg.act === 'fold') {
             this.tcp.rActs[msg.pid] = msg.act;
             const rp = Net.peers.get(msg.pid);
@@ -11691,15 +12208,18 @@
         document.getElementById('bottomDock').classList.toggle('hidden', isPickSeat);
         document.getElementById('seatPickBanner').classList.toggle('hidden', !isPickSeat);
         if (isPickSeat) {
-          document.getElementById('glCanvas').classList.remove('hidden');
-          document.getElementById('table2DOverlay').classList.add('hidden');
-          document.getElementById('tableHud').classList.remove('bg-[#06110d]');
+          const clear = ClearTable.active();
+          document.getElementById('glCanvas').classList.toggle('hidden', clear);
+          document.getElementById('table2DOverlay').classList.toggle('hidden', !clear);
+          document.getElementById('tableHud').classList.toggle('bg-[#06110d]', clear);
+          const swap = document.getElementById('btnViewSwap');
+          swap.classList.remove('hidden'); swap.textContent = clear ? '🎥 3D' : '🗺️ 清晰枱面';
           document.getElementById('hudTablePrompt').textContent = `全枱視角：請點擊 1–${App.seatCount()} 號位入座`;
           document.getElementById('hudHandRank').classList.add('hidden');
           document.getElementById('big2Tray').classList.add('hidden');
           World3D.syncScene();
           Net.updateUI();
-          document.getElementById('hudTablePrompt').textContent = '撳下面座位號（或者直接點枱上嘅號碼）';
+          document.getElementById('hudTablePrompt').textContent = clear ? '撳枱上嘅空位坐低' : '撳下面座位號（或者直接點枱上嘅號碼）';
           TableView.renderAll();
           return;
         }
@@ -11725,6 +12245,9 @@
           } else if (th.style.backgroundImage) { th.style.backgroundImage = ''; }
         }
         document.getElementById('table2DOverlay').classList.toggle('hidden', !is2D);
+        { const swap = document.getElementById('btnViewSwap');
+          swap.classList.toggle('hidden', isBig2 || isDice);
+          swap.textContent = is2D ? '🎥 3D' : '🗺️ 清晰枱面'; }
         const hideTableNav = isBig2 || isDice;
         const hideSqueeze = isBig2 || isDice || g === 'bj';
         const rowSeatOv = document.getElementById('rowSeatOverview');
@@ -11886,7 +12409,7 @@
               actBar.innerHTML = `<button id="actClear" type="button" class="px-3 py-1.5 rounded-xl bg-white/15 text-xs font-bold">清除</button><button id="actSgnnSG" type="button" class="btn-gold px-5 py-2 rounded-xl text-xs sm:text-sm">① 派三隻玩三公</button>`;
             }
           } else if (this.sgnn.phase === 'sg_peek') {
-            promptEl.textContent = '👆 點擊 3D 蓋牌甩三公，睇完按開牌結算';
+            promptEl.textContent = ClearTable.active() ? '👆 撳自己嘅蓋牌咪三公，睇完按開牌結算' : '👆 點擊 3D 蓋牌甩三公，睇完按開牌結算';
             actBar.innerHTML = `<button id="actRevealAll" type="button" class="px-3 py-1.5 rounded-xl bg-amber-500/35 text-amber-100 text-xs font-bold">👁️ 全開</button><button id="actSgnnSettleSG" type="button" class="btn-gold px-5 py-2 rounded-xl text-xs sm:text-sm">💥 開牌結算三公</button>`;
           } else if (this.sgnn.phase === 'sg_done') {
             promptEl.textContent = '三公已結算！準備原牌再派 2 隻玩牛牛';
@@ -11894,7 +12417,7 @@
               ? `<button type="button" disabled class="btn-gold px-5 py-2 rounded-xl text-xs">⏳ ${Net.isAIBanker() ? 'AI 莊家準備派牛牛...' : '等莊家派牛牛...'}</button>`
               : `<button id="actSgnnNN" type="button" class="btn-green px-5 py-2 rounded-xl text-xs sm:text-sm">② 再派兩隻玩牛牛</button>`;
           } else if (this.sgnn.phase === 'nn_peek') {
-            promptEl.textContent = '👆 點擊新派 2 隻 3D 蓋牌甩牛牛';
+            promptEl.textContent = ClearTable.active() ? '👆 撳新派嗰 2 隻蓋牌咪牛牛' : '👆 點擊新派 2 隻 3D 蓋牌甩牛牛';
             actBar.innerHTML = `<button id="actRevealAll" type="button" class="px-3 py-1.5 rounded-xl bg-amber-500/35 text-amber-100 text-xs font-bold">👁️ 全開</button><button id="actSgnnSettleNN" type="button" class="btn-green px-5 py-2 rounded-xl text-xs sm:text-sm">💥 開牌結算牛牛</button>`;
           } else {
             promptEl.textContent = '三公加牛牛已結算';
@@ -12105,179 +12628,8 @@
         TableView.renderAll();
       },
 
-      render2DTable() {
-        const g = App.activeGame;
-        const isOnlineB = Net.connected && Net.isBanker();
-        const mySeat = Net.mySeat || 1;
-        const dBox = document.getElementById('t2dDealerBox');
-        const bBox = document.getElementById('t2dBoardBox');
-        const sGrid = document.getElementById('t2dSeatsGrid');
-        if (!dBox || !bBox || !sGrid) return;
-
-        const mkCard = (c, faceDown, clickAttr = '') => {
-          if (faceDown || !c) return `<span ${clickAttr} class="t2d-card-back ${clickAttr ? 'cursor-pointer hover:scale-105 transition' : ''}"></span>`;
-          const red = c.suit === '♥' || c.suit === '♦';
-          const hlOn = World3D.highlightCardIds && World3D.highlightCardIds.size > 0;
-          const isHL = hlOn && World3D.highlightCardIds.has(c.id);
-          const hlCls = isHL ? 'ring-2 ring-amber-400 -translate-y-1 shadow-[0_0_12px_rgba(251,191,36,0.9)]' : (hlOn ? 'opacity-45' : '');
-          return `<span class="t2d-card transition-all ${red ? 'red' : 'black'} ${hlCls}"><span>${RANK_L[c.rank]}</span><span class="text-sm text-center">${c.suit}</span><span class="text-right rotate-180">${RANK_L[c.rank]}</span></span>`;
-        };
-
-        // 1. DEALER ZONE + COMMUNITY BOARD
-        const dFocus = World3D.showdownFocus === 'dealer';
-        let dCardsHtml = '';
-        let dRankTxt = '';
-        bBox.innerHTML = '';
-        if (g === 'tcp') {
-          if (this.tcp.phase !== 'bet') {
-            dCardsHtml = this.tcp.dealerCards.map((c, i) => {
-              const fd = isOnlineB ? !this.tcp.revealed.has(i) : (this.tcp.phase === 'decide' && i < 2);
-              const clk = (isOnlineB && fd) ? `data-t2d-sq="${i}"` : '';
-              return mkCard(c, fd, clk);
-            }).join('');
-            if (this.tcp.phase === 'done' || this.tcp.phase === 'settle_seats' || (isOnlineB && this.tcp.revealed.size >= 3)) {
-              if (this.tcp.dealerCards.every(Boolean)) dRankTxt = `【${evalTCP(this.tcp.dealerCards).name}】`;
-            }
-          } else {
-            dCardsHtml = '<span class="text-[11px] text-amber-100/60 font-bold">等待各家落注...</span>';
-          }
-        } else if (g === 'uth') {
-          if (this.uth.stage !== 'bet') {
-            const dRev = this.uth.stage === 'done' || this.uth.dealerRevealed || isOnlineB;
-            dCardsHtml = this.uth.dealerCards.map(c => mkCard(c, !dRev)).join('');
-            if (dRev && this.uth.dealerCards.length === 2 && this.uth.board.length === 5) {
-              dRankTxt = `【${evalBest5([...this.uth.dealerCards, ...this.uth.board]).name}】`;
-            }
-            bBox.innerHTML = `<div class="px-3 py-1.5 rounded-2xl bg-black/40 border border-amber-400/40 flex flex-col items-center gap-1">
-              <span class="text-[10px] font-black text-amber-200">公牌區 (Community Board)</span>
-              <div class="flex items-center gap-1">${this.uth.board.map((c, i) => mkCard(c, i >= this.uth.revealedBoard)).join('')}</div>
-            </div>`;
-          } else {
-            dCardsHtml = '<span class="text-[11px] text-amber-100/60 font-bold">等待各家落注...</span>';
-          }
-        } else if (g === 'bj') {
-          // 2D 俯瞰：以前廿一點完全冇顯示牌
-          if (this.bj.phase !== 'bet' || this.bj.tableActive) {
-            const shared = this.bjIsShared();
-            const dc = this.bj.dealerCards || [];
-            dCardsHtml = dc.map((c, i) => mkCard(c, shared ? !c : (this.bj.phase === 'play' && i === 1))).join('');
-            const vis = dc.filter((c, i) => c && !(!shared && this.bj.phase === 'play' && i === 1));
-            if (vis.length) dRankTxt = `【${this.bjVal(vis).sum}點】`;
-          } else {
-            dCardsHtml = '<span class="text-[11px] text-amber-100/60 font-bold">等待各家落注...</span>';
-          }
-        } else if (g === 'sgnn') {
-          if (this.sgnn.phase !== 'bet') {
-            dCardsHtml = this.sgnn.bankerCards.map((c, i) => {
-              const fd = this.sgnn.phase === 'sg_peek' || (this.sgnn.phase === 'nn_peek' && i >= 3);
-              return mkCard(c, fd);
-            }).join('');
-          } else {
-            dCardsHtml = '<span class="text-[11px] text-amber-100/60 font-bold">等待各家落注...</span>';
-          }
-        }
-        const bPeer2d = (Net.connected && Net.bankerId) ? Net.peers.get(Net.bankerId) : null;
-        const isHumanBanker2d = !!(bPeer2d && !bPeer2d.isBot);
-        const bCfg2d = isHumanBanker2d ? (bPeer2d.id === Net.myId ? App.avatarCfg : (bPeer2d.avatarCfg || AvatarStudio.botPresets[(bPeer2d.avatarIdx || 0) % AvatarStudio.botPresets.length])) : null;
-        const bHeader2d = isHumanBanker2d
-          ? `<img src="${AvatarStudio.getUrl(bCfg2d)}" class="w-5 h-5 rounded-full border border-amber-300 inline-block mr-1 align-middle" />👑 莊家 · ${esc(bPeer2d.name)} ${esc(dRankTxt)}`
-          : `💃 荷官 ${esc(dRankTxt)}`;
-        dBox.innerHTML = `<div class="flex flex-col items-center gap-1 px-4 py-2 rounded-2xl border-2 transition-all ${dFocus ? 'b2-turn-active' : 'bg-black/65 border-amber-400/50'}">
-          <div class="text-[11px] font-black text-amber-300 flex items-center">${bHeader2d}</div>
-          <div class="flex items-center gap-1">${dCardsHtml}</div>
-        </div>`;
-
-        // 2. ALL SEATED PLAYERS AROUND THE OVAL TABLE
-        const playersList = [];
-        if (!Net.connected) {
-          playersList.push({ id: Net.myId, seat: mySeat, name: App.nickname, avatarCfg: App.avatarCfg, isMe: true });
-          (App.soloBots || []).forEach(b => { if (b.seat && b.seat !== mySeat) playersList.push({ id: b.id, seat: b.seat, name: b.name, avatarCfg: b.avatarCfg, isMe: false }); });
-        } else {
-          Net.peers.forEach(p => { if (p.id !== Net.bankerId && p.seat > 0) playersList.push({ ...p, isMe: p.id === Net.myId }); });
-        }
-        playersList.sort((a, b) => a.seat - b.seat);
-
-        sGrid.innerHTML = playersList.map(p => {
-          const avUrl = AvatarStudio.getUrl(p.avatarCfg || p.avatarIdx || 0);
-          const isFocused = (World3D.showdownFocus && World3D.showdownFocus.seat === p.seat) || (isOnlineB && World3D.focusSeat === p.seat);
-          let cardsHtml = '';
-          let statusTxt = '';
-          let betTxt = '';
-          let clickSeatAttr = '';
-
-          if (g === 'tcp') {
-            const b = p.isMe ? this.tcp.bets : (this.tcp.rBets[p.id] || p.bets || {});
-            betTxt = b.ante ? `原注 ${fmt$(b.ante)}${b.play ? ` · 加注 ${fmt$(b.play)}` : ''}` : '未落注';
-            if (this.tcp.phase === 'bet') {
-              statusTxt = (p.isMe ? this.tcp.locked : p.betReady) ? '✅ 已確認落注' : '⏳ 落注中';
-            } else {
-              const folded = p.isMe ? this.tcp.folded : (this.tcp.rActs[p.id] === 'fold');
-              if (folded) {
-                statusTxt = '❌ 已棄牌';
-              } else if (p.isMe && !isOnlineB) {
-                cardsHtml = this.tcp.playerCards.map((c, i) => mkCard(c, !this.tcp.revealed.has(i), !this.tcp.revealed.has(i) ? `data-t2d-sq="${i}"` : '')).join('');
-                statusTxt = this.tcp.revealed.size >= 3 ? `【${evalTCP(this.tcp.playerCards).name}】` : '👆 點擊甩牌';
-              } else {
-                const hand = this.tcp.rHands[p.id] || [null, null, null];
-                const rev = !!this.tcp.rRevealed[p.id];
-                cardsHtml = [0,1,2].map(i => mkCard(rev ? hand[i] : null, !rev)).join('');
-                if (rev && hand[0]) statusTxt = `【${evalTCP(hand).name}】`;
-                else statusTxt = this.tcp.rActs[p.id] === 'play' ? '✅ 已跟注' : '⏳ 思考中';
-                if (isOnlineB && this.tcp.phase === 'settle_seats' && !rev && this.tcp.rActs[p.id] === 'play') {
-                  clickSeatAttr = `data-t2d-reveal="${p.id}"`;
-                  statusTxt = '👆 點擊開牌結算';
-                }
-              }
-            }
-          } else if (g === 'uth') {
-            const b = p.isMe ? this.uth.bets : (p.bets || {});
-            betTxt = b.ante ? `底注 ${fmt$(b.ante)}${b.play ? ` · 加注 ${fmt$(b.play)}` : ''}` : (p.isMe ? '未落注' : '已入座');
-            if (this.uth.stage === 'bet') {
-              statusTxt = (p.isMe ? this.uth.locked : p.betReady) ? '✅ 已確認落注' : '⏳ 落注中';
-            } else if (p.isMe && !isOnlineB) {
-              cardsHtml = this.uth.playerCards.map((c, i) => mkCard(c, !this.uth.revealed.has(i), !this.uth.revealed.has(i) ? `data-t2d-sq="${i}"` : '')).join('');
-              statusTxt = this.uth.folded ? '❌ 已棄牌' : (this.uth.revealed.size >= 2 && this.uth.revealedBoard >= 3 ? `【${evalBest5([...this.uth.playerCards, ...this.uth.board.slice(0, this.uth.revealedBoard)]).name}】` : '👆 點擊甩牌');
-            } else {
-              const hand = this.uth.rHands[p.id] || [null, null];
-              const rev = !!this.uth.rRevealed[p.id];
-              cardsHtml = [0,1].map(i => mkCard(rev ? hand[i] : null, !rev)).join('');
-              statusTxt = (rev && hand[0] && this.uth.board.length === 5) ? `【${evalBest5([...hand, ...this.uth.board]).name}】` : '對局中';
-            }
-          } else if (g === 'bj') {
-            const b = p.isMe ? this.bj.bets : ((this.bj.rBets && this.bj.rBets[p.id]) || p.bets || {});
-            betTxt = b.main ? `主注 ${fmt$(b.main)}${b.pair ? ` · 對子 ${fmt$(b.pair)}` : ''}` : '未落注';
-            const hand = p.isMe ? ((!this.bjIsShared() || this.bj.inHand) ? this.bj.playerCards : []) : ((this.bj.rHands && this.bj.rHands[p.id]) || []);
-            if (hand && hand.length) {
-              cardsHtml = hand.map(c => mkCard(c, false)).join('');
-              const v = this.bjVal(hand), st2 = this.bj.rStatus && this.bj.rStatus[p.id];
-              statusTxt = (st2 === 'bust' || v.sum > 21) ? `💥 爆牌 ${v.sum}` : ((st2 === 'bj' || v.bj) ? '✨ BLACKJACK' : (st2 === 'surrender' ? '🏳️ 投降' : `${v.sum}點${v.soft ? '(軟)' : ''}${this.bj.turnPid === p.id ? ' ◀ 輪到' : ''}`));
-            } else {
-              statusTxt = (p.isMe ? this.bj.locked : p.betReady) ? '✅ 已確認落注' : '⏳ 落注中';
-            }
-          } else if (g === 'sgnn') {
-            const b = p.isMe ? this.sgnn.bets : (p.bets || {});
-            betTxt = b.sg ? `三公=牛牛 ${fmt$(b.sg)}` : '未落注';
-            if (this.sgnn.phase === 'bet') {
-              statusTxt = (p.isMe ? this.sgnn.locked : p.betReady) ? '✅ 已確認落注' : '⏳ 落注中';
-            } else if (p.isMe && !isOnlineB) {
-              cardsHtml = this.sgnn.playerCards.map((c, i) => mkCard(c, !this.sgnn.revealed.has(i), !this.sgnn.revealed.has(i) ? `data-t2d-sq="${i}"` : '')).join('');
-              statusTxt = '對局中';
-            }
-          }
-
-          return `<div ${clickSeatAttr} class="flex flex-col items-center gap-1 px-2.5 py-2 rounded-2xl border-2 min-w-[116px] transition-all ${clickSeatAttr ? 'cursor-pointer hover:border-amber-300' : ''} ${isFocused ? 'b2-turn-active' : (p.isMe ? 'bg-emerald-950/85 border-emerald-400/70' : 'bg-black/75 border-white/20')}">
-            <div class="flex items-center gap-1.5">
-              <img src="${avUrl}" class="w-8 h-8 rounded-full object-cover border border-amber-300" />
-              <div class="leading-tight text-left">
-                <div class="text-[10px] font-black text-white truncate max-w-[78px]">${p.seat}號 ${esc(p.name)}${p.isMe ? ' (你)' : ''}</div>
-                <div class="text-[9px] font-bold text-amber-300">${betTxt}</div>
-              </div>
-            </div>
-            ${cardsHtml ? `<div class="flex items-center justify-center gap-0.5 mt-0.5">${cardsHtml}</div>` : ''}
-            <div class="text-[9px] font-black ${isFocused ? 'text-amber-200' : 'text-emerald-200'}">${statusTxt}</div>
-          </div>`;
-        }).join('');
-      }
+      // 清晰枱面喺 TableView.renderAll() 入面畫（要等結果／座位資料更新完）
+      render2DTable() {}
     };
 
     /* =========================================================================
@@ -12790,7 +13142,7 @@
         const camLblEl = document.getElementById('camLbl');
         const is2DMode = App.viewMode === '2d';
         if (camBtn) camBtn.className = is2DMode ? onCls : offCls;
-        if (camLblEl) camLblEl.textContent = is2DMode ? 'ON · 2D' : 'OFF · 3D';
+        if (camLblEl) camLblEl.textContent = is2DMode ? 'ON · 清晰' : 'OFF · 3D';
         const sqBtn = document.getElementById('btnSqueezeToggle');
         if (sqBtn) {
           sqBtn.textContent = App.squeeze ? 'ON · 甩牌' : 'OFF · 直開';
@@ -12843,6 +13195,7 @@
       });
       document.getElementById('btnCamToggle').addEventListener('click', () => {
         App.viewMode = App.viewMode === '3d' ? '2d' : '3d';
+        try { localStorage.setItem('bee839_view', App.viewMode); } catch (_) {}
         Sound.chip();
         World3D.orbitYaw = 0; World3D.orbitPitch = 0; World3D.orbitZoom = 1.0;
         World3D.updateCameraPOV();
@@ -12898,12 +13251,13 @@
         throwPad.addEventListener('pointerdown', e => { if (e.target.tagName !== 'INPUT' && e.target.tagName !== 'BUTTON') onStart(e.clientX, e.clientY); });
         throwPad.addEventListener('pointerup', e => { if (e.target.tagName !== 'INPUT' && e.target.tagName !== 'BUTTON') onEnd(e.clientX, e.clientY); });
       }
+      // 撳自己嘅注區落籌碼（咪牌、開牌、揀位由全頁點擊處理）
       document.getElementById('table2DOverlay').addEventListener('click', e => {
-        const sq = e.target.closest('[data-t2d-sq]');
-        if (sq) { Game.openSqueeze(Number(sq.dataset.t2dSq)); return; }
-        const rv = e.target.closest('[data-t2d-reveal]');
-        if (rv) { Game.tcpBankerRevealSeat(rv.dataset.t2dReveal, true); return; }
+        const sp = e.target.closest('[data-ct-spot]');
+        if (sp) Game.placeBet(sp.dataset.ctSpot);
       });
+      // 清晰枱面 ⇄ 3D 實景
+      document.getElementById('btnViewSwap').addEventListener('click', () => document.getElementById('btnCamToggle').click());
       // Banker Table Limits Modal (莊家設定投注上下限)
       document.getElementById('hudLimitsPill').addEventListener('click', () => {
         if (App.activeGame === 'big2') return;
