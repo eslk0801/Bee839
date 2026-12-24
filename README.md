@@ -26,3 +26,31 @@ npx vercel --prod
 ## 上線後點玩？
 - 打開你嘅 Vercel 網址，撳「🌐 連線」開房。
 - 撳「📋 複製房號傳給朋友」會自動複製 **專屬直入連結**（例如 `https://bee839.vercel.app/?room=VIP888`），貼入 WhatsApp 群組，朋友一撳連結就會自動加入房間！
+
+---
+
+# 🎨 猜猜畫畫（`/draw`）
+
+同一個專案入面嘅另一個遊戲，同賭場各玩各，唔會互相影響。上線之後網址係 `https://你個網址/draw`（例如 `https://bee839.vercel.app/draw`）。
+
+## 三種玩法
+- **開房同朋友玩**：最多 12 人。撳「開房同朋友玩」→「WhatsApp 叫人」（或者俾朋友掃 QR code），朋友撳條連結、打個名就入到房。輪流畫，其他人打字估，越快估中越多分。
+- **一部機玩**：傳住部電話輪流畫，其他人大大聲估。開咗個版之後，冇網都玩到。
+- **自己玩**：電腦播真人塗鴉俾你估，或者你畫、電腦估。
+
+## 檔案
+| 檔案 | 用嚟做乜 |
+| --- | --- |
+| `draw.html` | 成個遊戲（畫面、畫布、連線、題庫） |
+| `draw-data.js` | 「自己玩」用嘅塗鴉同識圖模型，揀咗嗰個玩法先會下載 |
+| `draw-icon.png`、`draw.webmanifest` | 加落手機主畫面用嘅圖示 |
+| `draw-card.png` | WhatsApp 傳連結嗰陣嘅預覽圖 |
+
+連線用返 `api/room.js` 同 MQTT，冇新嘅設定要搞；上面加咗 Upstash Redis 嘅話，猜猜畫畫都會受惠。
+
+## 想加題目
+- 玩嗰陣加：房主喺房間設定嘅「自己出題」直接打，用逗號隔開。
+- 永久加：打開 `draw.html` 搵「題庫」，每類有三行（易／中／難），用空格隔開；`=` 後面係都算啱嘅叫法，例如 `菠蘿=鳳梨`。
+
+## 鳴謝
+頭像、塗鴉同識圖訓練資料：Google [Quick, Draw! Dataset](https://github.com/googlecreativelab/quickdraw-dataset)（CC BY 4.0）。字體：Chiron GoRound TC、LXGW WenKai TC（SIL OFL）。

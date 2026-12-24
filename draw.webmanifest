@@ -1,0 +1,15 @@
+{
+  "name": "猜猜畫畫",
+  "short_name": "猜猜畫畫",
+  "description": "你畫我估，開房同朋友即刻玩。",
+  "lang": "zh-HK",
+  "start_url": "/draw",
+  "scope": "/draw",
+  "display": "standalone",
+  "background_color": "#ffc531",
+  "theme_color": "#ffc531",
+  "icons": [
+    { "src": "draw-icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "draw-icon.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
