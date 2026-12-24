@@ -16,7 +16,7 @@
 <link rel="manifest" href="draw.webmanifest">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- text= 後面係介面用得着嘅字：淨係攞呢啲，字體由 1.5 MB 細到 200 KB。介面加咗新字，喺最尾加埋落去（唔加都得，嗰隻字會用返部機自己嘅字體） -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@500..900&amp;display=swap&amp;text=%21%22%23%24%25%26%27%28%29%2A%2B%2C-.%2F0123456789%3A%3B%3C%3D%3E%3F%40ABCDEFGHIJKLMNOPQRSTUVWXYZ%5B%5C%5D%5E_%60abcdefghijklmnopqrstuvwxyz%7B%7C%7D~%C2%B7%E2%80%9C%E2%80%9D%E2%80%A6%E2%9C%93　、。「」『』一三上下个中主之乜交人今仍仔他以估似位低住作你佢例係俗俾個做備傳傾像優儲先入內全兩六共其兼冇再凍出分列別到前力加努動包十原去友句另只叫可各合同名吖吗呀呢咗咩咪品唔啊啦啩啱喇喎喺嗰嘅嘛嘢嚟圈園圖報場塊塗填壁士多夠大好如始姓字存學完家宿寫將少尚就層己已巴幅幫幼幾度得快應成我或戲房打投掂揀換搞搵播撳撻據擦擰攞支放數料斷日明易時晒暫最會有朋未条板架校格案條棄樣機檸次止步每氏流淨深混淺港準滿澳為無然熊營物特猜玩用由甲留畫目真睇知破碗碟秒移第筆等答算節粗系紀結經網緊線練總績繼續者而耐聲腦膠自良色茅茶菠蘿號蛋行表製複要見訂計訓評話認語請講識貓貼資走越跳輪轉近返逐逗通連進遊運過遮還邊部重鋪錄錯鐘長門閂開間阿降除隔隻集雙離難電需面頁頭題類食香高魚鴉點齊！（）＋，：；？">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@500..900&amp;display=swap&amp;text=%21%22%23%24%25%26%27%28%29%2A%2B%2C-.%2F0123456789%3A%3B%3C%3D%3E%3F%40ABCDEFGHIJKLMNOPQRSTUVWXYZ%5B%5C%5D%5E_%60abcdefghijklmnopqrstuvwxyz%7B%7C%7D~%C2%B7%E2%80%9C%E2%80%9D%E2%80%A6%E2%9C%93　、。「」『』㗎一三上下不个中主之乜交人今仍仔他以件估似位低住作你佢例係俗俾個做備傳傾像優儲先入內全兩六共其兼冇再凍出分列別到前力加努動包十原去友句另只叫可台各合同名吖吗呀呢咗咩咪品哦唔啊啦啩啰啱啵喇喎喔喺嗎嗰嘅嘛嘢嚟囉圈園圖块報場塊塗填壁士多夠大好如始姓字存學完家宿寫对將對少尚就層己已巴幅幫幼幾应度座张張得快應成我或戲房打把投掂揀換搞搵播撳撻據擦擰攞支放數料斷日明易是時晒暫最會有朋未本朵条杯板枝架校格案條棄棵樣機檸次止步每氏流淨深混淺港準滿澳為無然熊營物特猜玩用由甲留畫目真睇知破碗碟秒移第筆等答算節粒粗系紀結經網緊線練總績繼續者而耐聲能腦膠自臺良色茅茶菠蘿號蛋行表製複要見訂計訓評話該認語請講識该貓貼資走越跳輛輪轉辆近返逐逗通連進遊運過遮還邊部重鋪錄錯鐘長門閂開間间阿降除隔隻集雙離難電需面頁頂頭題類顶食香高魚鴉黎點齊！（）＋，：；？">
 <style>
 :root{
   color-scheme:light;
@@ -578,8 +578,10 @@ const cjk = s => /[\u3400-\u9fff]/.test(s);
 function judge(text, it) {
   const g = norm(text), keys = [it.w, ...(it.al || [])].map(norm);
   if (!g) return { v: 'no' };
-  const bare = g.replace(/^(系唔系|系咪|系|喺)?(一)?(个|只|架|部|支|条|碟|碗)?/, '').replace(/[呀啊喎啩吖嘛吗呢喇啦嘅]+$/, '');
-  if (keys.some(k => k === g || k === bare || ([...k].length > 2 && g.includes(k) && g.length <= k.length + 4))) return { v: 'ok' };
+  // 「係咪一隻貓呀」、「我估係貓」都當「貓」。逐層剝，因為答案都可以係「碗」
+  const a = g.replace(/^(我估|[應应][該该]|可能|好似)*(系唔系|系咪|是不是|系|是|喺)?/, '').replace(/[嚟黎]?[呀啊喎啩吖嘛嗎吗呢喇啦嘅㗎咩囉啰啵喔哦]+$/, '');
+  const tries = [g, a, a.replace(/^一/, ''), a.replace(/^一[个個只隻架部支枝条條碟碗杯件粒把张張对對本间間朵棵辆輛台臺顶頂块塊包座]/, ''), a.replace(/^[个個只隻架部支条條]/, '')];
+  if (keys.some(k => tries.includes(k) || ([...k].length > 2 && g.includes(k) && g.length <= k.length + 4))) return { v: 'ok' };
   // 「有幾多個字啱」：淨係同標準答案比
   const k = keys[0], n = [...k].length;
   if (n > 1 && cjk(k)) {
@@ -596,7 +598,8 @@ function deal(cfg, used) {
   if (cfg.only && own.length) return fresh(own).slice(0, 3);
   const inCat = WORDS.filter(x => !cfg.cats || !cfg.cats.length || cfg.cats.includes(x.cat)), out = [];
   for (const lv of cfg.lv ? [cfg.lv, cfg.lv, cfg.lv] : [1, 2, 3]) {
-    const p = fresh(inCat.filter(x => x.lv === lv && !out.includes(x)))[0]; if (p) out.push(p);
+    const left = inCat.filter(x => !out.includes(x)), same = left.filter(x => x.lv === lv), nu = l => l.some(x => !seen.has(x.w));
+    const p = fresh(nu(same) || !nu(left) ? same : left)[0]; if (p) out.push(p);      // 呢個深淺用晒：先揀同類別未出過嘅，全部出晒先重複
   }
   const mine = fresh(own).filter(x => !seen.has(x.w));
   if (mine.length && Math.random() < .75) out[rnd(out.length)] = mine[0];
@@ -1362,10 +1365,10 @@ const Brain = {
 const inkOf = P => { const live = P.at < P.log.length ? [P.log[P.at]] : [], v = P.vis.concat(live), c = v.map(o => o[0]).lastIndexOf(3); return v.slice(c + 1).filter(o => o[0] === 0 && o[1] !== WHITE).map(o => o[3]); };
 
 class Quiz {                      // 電腦畫，你估
-  constructor() { this.i = 0; this.n = 10; this.hit = this.s = 0; this.gal = []; this.list = shuffle(DRAW_DATA.d.map((_, i) => i)).slice(0, this.n); V.open(true); this.next(); }
+  constructor() { this.i = 0; this.n = 10; this.hit = this.s = 0; this.gal = []; this.list = shuffle(DRAW_DATA.d.map((_, i) => i).filter(i => DRAW_DATA.d[i].length)).slice(0, this.n); V.open(true); this.next(); }   // 有啲類別淨係俾「你畫」認，冇塗鴉可以播
   next() {
     if (this.i >= this.n) return this.finish(); const k = this.list[this.i++], c = DRAW_DATA.c[k];
-    this.it = { w: c[0], al: c.slice(1), lv: 1 }; this.pics = shuffle(DRAW_DATA.d[k]).slice(0, 3); this.k = 0; this.st = 'draw'; this.ok = 0; this.tot = 42000; this.end = Date.now() + this.tot; this.hs = '';
+    this.it = { w: c[0], al: c.slice(1), lv: 1 }; this.pics = shuffle(DRAW_DATA.d[k]).slice(0, 3); this.k = 0; this.st = 'draw'; this.ok = 0; this.tot = 42000; this.end = Date.now() + this.tot; this.hs = ''; this.hint = null;
     $('#feed').replaceChildren(); this.pic(); this.paint();
   }
   pic() { V.paper.reset(); V.paper.play(toOps(unpack(this.pics[this.k++])), 4); this.at = Date.now(); if (this.k > 1) V.line({ c: 'sys', who: '電腦', t: '睇下另一個人點畫' }); }
@@ -1543,7 +1546,9 @@ function setup() {
 }
 async function solo() {
   const r = ask('自己玩', '', [{ t: '電腦畫，你估', s: '真人塗鴉逐筆播，十題' }, { t: '你畫，電腦估', s: '畫到電腦認得為止，六題' }]), data = loadJS('draw-data.js'); data.catch(() => {}); const k = await r; if (!k) return;
-  try { if (typeof DRAW_DATA === 'undefined') toast('攞緊塗鴉…'); await data; kai(DRAW_DATA.c.map(c => c[0]).join(''), true); begin(k === 1 ? new Quiz() : new Exam()); } catch (_) { toast('攞唔到塗鴉資料，睇下有冇上到網'); }
+  if (typeof DRAW_DATA === 'undefined') toast('攞緊塗鴉…');
+  try { await data; } catch (_) { toast('攞唔到塗鴉資料，睇下有冇上到網'); return; }
+  kai(DRAW_DATA.c.map(c => c[0]).join(''), true); begin(k === 1 ? new Quiz() : new Exam());
 }
 async function quit() {
   if (!G) return leave(); const on = G instanceof Online, busy = $('#play').classList.contains('on') || (on && $('#room').classList.contains('on') && !$('#room').classList.contains('seek'));
