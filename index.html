@@ -303,7 +303,7 @@
     #hudSeatStrip, #seatPickBanner { display: none !important; }
     #tableHud.tv-table #hudMyBadge, #tableHud.tv-table #hudHandRank { display: none !important; }
 
-    #hudSeatBoard.sb { pointer-events: auto; display: flex; flex-wrap: wrap; justify-content: center; align-items: stretch; gap: 4px; width: 100%; max-width: 760px; padding: 0 6px; margin: 2px auto 0; }
+    #hudSeatBoard.sb:not(.hidden) { pointer-events: auto; display: flex; flex-wrap: wrap; justify-content: center; align-items: stretch; gap: 4px; width: 100%; max-width: 760px; padding: 0 6px; margin: 2px auto 0; }
     .sb-tile { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 2px; padding: 3px 2px 4px; border-radius: 12px; background: rgba(14,19,48,.88); border: 1.5px solid rgba(255,255,255,.14); box-shadow: 0 4px 12px rgba(0,0,0,.32); min-width: 0; transition: border-color .2s, box-shadow .2s; }
     .sb-player .sb-tile { flex: 1 1 0; max-width: 94px; }
     .sb-banker .sb-tile { width: calc(33.333% - 4px); max-width: 170px; padding: 4px 4px 5px; }
