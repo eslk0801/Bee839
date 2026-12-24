@@ -16,7 +16,7 @@
 <link rel="manifest" href="draw.webmanifest">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- text= 後面係介面用得着嘅字：淨係攞呢啲，字體由 1.5 MB 細到 200 KB。介面加咗新字，喺最尾加埋落去（唔加都得，嗰隻字會用返部機自己嘅字體） -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@500..900&amp;display=swap&amp;text=%21%22%23%24%25%26%27%28%29%2A%2B%2C-.%2F0123456789%3A%3B%3C%3D%3E%3F%40ABCDEFGHIJKLMNOPQRSTUVWXYZ%5B%5C%5D%5E_%60abcdefghijklmnopqrstuvwxyz%7B%7C%7D~%C2%B7%E2%80%9C%E2%80%9D%E2%80%A6%E2%9C%93　、。「」『』㗎一三上下不个中主之乜交人今仍仔他以件估似位低住作你佢例係俗俾個做備傳傾像優儲先入內全兩六共其兼冇再凍出分列別到前力加努動包十原去友句另只叫可台各合同名吖吗呀呢咗咩咪品哦唔啊啦啩啰啱啵喇喎喔喺嗎嗰嘅嘛嘢嚟囉圈園圖块報場塊塗填壁士多夠大好如始姓字存學完家宿寫对將對少尚就層己已巴幅幫幼幾应度座张張得快應成我或戲房打把投掂揀換搞搵播撳撻據擦擰攞支放數料斷日明易是時晒暫最會有朋未本朵条杯板枝架校格案條棄棵樣機檸次止步每氏流淨深混淺港準滿澳為無然熊營物特猜玩用由甲留畫目真睇知破碗碟秒移第筆等答算節粒粗系紀結經網緊線練總績繼續者而耐聲能腦膠自臺良色茅茶菠蘿號蛋行表製複要見訂計訓評話該認語請講識该貓貼資走越跳輛輪轉辆近返逐逗通連進遊運過遮還邊部重鋪錄錯鐘長門閂開間间阿降除隔隻集雙離難電需面頁頂頭題類顶食香高魚鴉黎點齊！（）＋，：；？">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@500..900&amp;display=swap&amp;text=%21%22%23%24%25%26%27%28%29%2A%2B%2C-.%2F0123456789%3A%3B%3C%3D%3E%3F%40ABCDEFGHIJKLMNOPQRSTUVWXYZ%5B%5C%5D%5E_%60abcdefghijklmnopqrstuvwxyz%7B%7C%7D~%C2%B7%E2%80%9C%E2%80%9D%E2%80%A6%E2%9C%93　、。「」『』㗎一三上下不个中主之乜二交人今仍仔他以件估似位低住作你佢來例係俗俾個做備傳傾像優儲先入內全兩六共其兼冇再凍出分列別到前力加努動包十原去友句另只叫可台各合同名吖吗呀呢咗咩咪品哦唔啊啦啩啰啱啵喇喎喔喺嗎嗰嘅嘛嘢嚟囉回圈園圖块報場塊塗填壁士多夠大好如始姓字存學完家宿寫对將對少尚就層己已巴常幅幫幼幾应度座张張後得快應成我或戲房打把投掂揀換搞搵播撳撻據擦擰攞支收放數料斷日明易是時晒暫最會有朋未本朵条杯板枝架校格案條棄棵樣機檸次止正步每毫氏流淨深混淺港準滿澳為無然熊營物特猜玩用由甲留畫目真睇知破碗碟秒移第筆等答算節粒粗系紀結經網緊線練總績繼續者而耐聲能腦膠自臺良色茅茶菠蘿號蛋行表製複要見訂計訊訓評試話該認語請講識该貓貼資走越路跳輛輪轉辆近返逐逗通連進遊運過道遮還邊部重鋪錄錯鐘長門閂開間间阿降陣除隔隻集雙離難電需面頁頂頭題類顶食香駁高魚鴉黎點齊！（）＋，：；？">
 <style>
 :root{
   color-scheme:light;
@@ -120,8 +120,13 @@ input::placeholder,textarea::placeholder{color:#8d8069;font-weight:500}
 .share .btn{padding:10px 6px;white-space:nowrap;font-size:clamp(15px,4.5vw,18px)}
 .share .btn.alt{box-shadow:inset 0 0 0 2px var(--ink)}
 .net{grid-column:1/-1;font-size:14px;color:var(--soft)}
-.net.bad{color:var(--red);font-weight:700}
+.net button{display:inline-flex;align-items:center;gap:8px;min-height:32px;color:inherit;font-size:inherit;font-weight:inherit;text-align:left}
+.net button::before{content:'';flex:none;width:10px;height:10px;border-radius:50%;background:#e8a200}
+.net.ok button::before{background:#1f9d4d}.net.bad button::before{background:var(--red)}
+.net.bad{color:var(--red);font-weight:700}.seek .net button{text-decoration:underline;text-underline-offset:4px;min-height:44px}.seek .net button::before{content:none}
 .net:empty{display:none}
+.lines{display:grid;gap:8px;margin:0 0 16px}
+.lines li{display:flex;justify-content:space-between;gap:16px;font-size:16px}
 .crew{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:14px 10px;align-content:start}
 .crew li{background:#fff;box-shadow:var(--lift);border-radius:6px;padding:10px 6px 8px;display:grid;justify-items:center;gap:4px;position:relative;text-align:center}
 .crew li:nth-child(3n+1){transform:rotate(-1.6deg)}.crew li:nth-child(3n){transform:rotate(1.3deg)}
@@ -177,6 +182,8 @@ input::placeholder,textarea::placeholder{color:#8d8069;font-weight:500}
 .hot b{color:var(--red)}
 .stage{flex:0 1 calc(100vw - 20px);min-height:150px;display:grid;place-items:center;position:relative}
 .stage .sheet{width:var(--q,300px);height:var(--q,300px)}
+.weak{position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:2;background:var(--red);color:#fff;font-weight:700;font-size:15px;padding:8px 16px;border-radius:12px;white-space:nowrap;pointer-events:none}
+.weak[hidden]{display:none}
 .cover{position:absolute;inset:0;background:rgba(255,255,255,.95);display:grid;align-content:center;align-content:safe center;justify-items:center;gap:12px;padding:14px;text-align:center;overflow:auto;z-index:2}
 .cover h3{font-size:22px;font-weight:800;line-height:1.3}
 .cover p{color:var(--soft)}
@@ -356,6 +363,13 @@ input::placeholder,textarea::placeholder{color:#8d8069;font-weight:500}
   #play.mono .tools{grid-area:tools}#play.mono .box{margin-bottom:0}
   #play.mono #acts{justify-self:center;width:min(100%,680px)}
 }
+/* 八個人以上，電腦版名單縮細啲，十個人都一眼睇晒 */
+@media(min-width:900px) and (min-height:541px) and (max-height:880px){
+  .crowd:has(li:nth-child(8)){gap:6px}
+  .crowd:has(li:nth-child(8)) li{grid-template-columns:34px minmax(0,1fr);padding:4px 10px 4px 4px}
+  .crowd:has(li:nth-child(8)) .av{width:34px;height:34px}
+  .crowd:has(li:nth-child(8)) b{font-size:14px}.crowd:has(li:nth-child(8)) span{font-size:13px}
+}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important}}
 </style>
 </head>
@@ -419,7 +433,7 @@ input::placeholder,textarea::placeholder{color:#8d8069;font-weight:500}
     <button class="ic" data-do="mute"></button>
   </header>
   <div class="clock" id="clock"><div class="pencil" aria-hidden="true"><i class="er"></i><i class="fe"></i><i class="bo"></i><i class="ti"></i></div><b id="secs" role="timer"></b></div>
-  <div class="stage" id="stage"><div class="sheet" id="sheet"></div></div>
+  <div class="stage" id="stage"><div class="sheet" id="sheet"></div><p class="weak" id="weak" role="status" hidden>收唔到訊號，自動駁緊返…</p></div>
   <ol class="crowd" id="crowd"></ol>
   <ol class="feed" id="feed" aria-live="polite"></ol>
   <div class="acts" id="acts"></div>
@@ -893,81 +907,144 @@ async function savePic(items) {
 }
 
 /* ───────── 連線 ─────────
-   同賭場嗰版用一樣嘅路：MQTT（快）＋ /api/room（後備）＋ BroadcastChannel（同一部機嘅分頁）。
+   幾條路一齊行，邊條通就用邊條，斷咗一條都冇人會知：
+     Line ×3            公共 MQTT 伺服器（即時）。頭兩部長開，第三部有需要先開
+     /api/draw          普通網頁請求，乜嘢網絡都通。有人上唔到 MQTT、或者有人突然冇晒聲，就自動加行呢條
+     BroadcastChannel   同一部機嘅分頁
    每個訊息都有編號，由邊條路嚟都只會處理一次。 */
-const BROKER = 'wss://broker.emqx.io:8084/mqtt', MQTT_JS = 'https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js';
+const BROKERS = ['wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt', 'wss://test.mosquitto.org:8081/mqtt'];
+const enc = new TextEncoder(), dec = new TextDecoder(), str = s => { const b = enc.encode(s); return [b.length >> 8, b.length & 255, ...b]; };
+const pack = (head, ...ps) => {      // 砌一個 MQTT 封包：種類、長度、內容
+  let n = ps.reduce((a, p) => a + p.length, 0), at = 1; const out = new Uint8Array(n + 5); out[0] = head;
+  do { out[at++] = n % 128 | (n > 127 ? 128 : 0); n = Math.floor(n / 128); } while (n);
+  for (const p of ps) { out.set(p, at); at += p.length; } return out.subarray(0, at);
+};
+
+/* 一條 MQTT 線。自己寫而唔用現成程式庫，係因為手機切完 App、轉完 WiFi，舊線好多時靜靜雞死咗，
+   現成嗰啲會等舊線「正常收線」先肯重駁，等極都等唔到。呢度一覺得唔妥就即刻開條新線，新線通咗先掉舊嗰條。 */
+class Line {
+  constructor(net, url) { Object.assign(this, { net, url, now: null, next: null, fails: 0, hold: 0, ms: 0, opens: 0 }); }
+  get up() { return !!this.now && !this.now.sus; }
+  open() {
+    const t = Date.now(); if (this.next || this.net.dead || t < this.hold) return; this.opens++;
+    let w; try { w = new WebSocket(this.url, 'mqtt'); } catch (_) { this.hold = t + 20000; return; }
+    w.binaryType = 'arraybuffer'; Object.assign(w, { at: t, rx: t, ask: 0, asks: 0, oks: 0, sus: false, rest: null }); this.next = w;
+    w.onopen = () => this.tx(w, pack(16, str('MQTT'), [5, 2, 0, 90, 0], str('gd' + uid() + uid())));      // MQTT 5，全新，90 秒冇聲伺服器先當斷
+    w.onmessage = e => { try { this.feed(w, new Uint8Array(e.data)); } catch (_) { this.lose(w); } };
+    w.onclose = w.onerror = () => this.lose(w);
+  }
+  tx(w, b) { try { if (w.readyState === 1) w.send(b); } catch (_) {} }
+  drop(w) { w.onopen = w.onmessage = w.onclose = w.onerror = null; this.tx(w, new Uint8Array([224, 0])); try { w.close(); } catch (_) {} }
+  lose(w) {                          // 條線冇咗：逐次等耐啲先再試，免得係咁撞
+    const was = w === this.now, t = Date.now(); this.drop(w); if (was) this.now = null; else if (w === this.next) this.next = null; else return;
+    if (!was || t - w.at < 15000) this.fails++;
+    this.hold = t + Math.min(20000, 250 * 2 ** Math.min(this.fails, 7)) * (.75 + Math.random() * .5);
+  }
+  ask(w) { w.asks++; w.ask = Date.now(); this.tx(w, new Uint8Array([192, 0])); }                          // 問伺服器「喺唔喺度」
+  beat(t) {
+    const w = this.now, x = this.next;
+    if (w) {
+      if (w.asks === w.oks) { if (t - w.rx > 1500 || t - w.ask > 6000) this.ask(w); }
+      else if (t - w.ask > 2000 && t - w.rx > 2000) { w.sus = true; if (t - w.ask > 12000) this.lose(w); this.open(); }      // 冇回音：一邊開新線一邊等
+      if (this.fails && t - w.at > 15000) this.fails = 0;
+    }
+    if (x && t - x.at > 9000) this.lose(x); else if (!this.now && !this.next) this.open();
+  }
+  wake(away) {                       // 由第二個 App 返嚟：舊線好可能死咗，問一聲，同時開定條新
+    this.hold = this.fails = 0; if (away > 800 && this.next) { this.drop(this.next); this.next = null; }
+    if (this.now) { if (away > 800) this.now.sus = true; this.ask(this.now); } if (away > 800 || !this.now) this.open();
+  }
+  shut() { for (const w of [this.now, this.next]) if (w) this.drop(w); this.now = this.next = null; }
+  feed(w, d) {                       // 封包可能斷開幾截、或者幾個黐埋一齊嚟
+    w.rx = this.net.heard = Date.now();
+    if (w.rest) { const b = new Uint8Array(w.rest.length + d.length); b.set(w.rest); b.set(d, w.rest.length); d = b; w.rest = null; }
+    for (let o = 0; o < d.length && (w === this.now || w === this.next);) {
+      let n = 0, m = 1, k = o + 1; for (; k < d.length; k++) { n += (d[k] & 127) * m; m *= 128; if (d[k] < 128 || m > 3e8) break; }
+      const end = k + 1 + n; if (k >= d.length || end > d.length) { w.rest = d.slice(o); return; }
+      this.read(w, d[o], d.subarray(k + 1, end)); o = end;
+    }
+  }
+  read(w, h, p) {
+    const T = h >> 4;
+    if (T === 3) {                   // 有訊息：題目、屬性、內容
+      let i = 2 + (p[0] << 8 | p[1]), n = 0, m = 1; do { n += (p[i] & 127) * m; m *= 128; } while (p[i++] > 127);
+      this.net.mail(p.subarray(i + n), h & 1);
+    } else if (T === 13) {           // 「喺度」。啱啱嗰問有返答案，即係條線仲生勾勾
+      if (++w.oks >= w.asks) { w.oks = w.asks; this.ms = Date.now() - w.ask; w.sus = false; if (w === this.now && this.next) { this.drop(this.next); this.next = null; } }
+    } else if (T === 2) { if (p[1]) this.lose(w); else this.tx(w, pack(130, [0, 1, 0], str(this.net.tp), [4])); }      // 入到 → 訂閱呢間房（4 = 自己講嘅唔使送返嚟）
+    else if (T === 9) {              // 訂閱成功：呢條線用得，掉舊嗰條
+      if (p[p.length - 1] > 127) return this.lose(w);
+      const o = this.now; this.now = w; this.next = null; this.hold = 0; if (o) this.drop(o); this.net.ready(this);
+    } else if (T === 14) { if (p[0] === 154) this.bare = 1; this.lose(w); }                                                       // 伺服器請我哋走（154 = 佢唔幫手留低訊息）
+  }
+  // keep = 伺服器幫手留低最新一份（半個鐘），之後入嚟嘅人即刻有
+  pub(b, keep) { const w = this.now; if (w) this.tx(w, pack(keep && !this.bare ? 49 : 48, str(this.net.tp), keep && !this.bare ? [5, 2, 0, 0, 7, 8] : [0], b)); }
+}
+
 class Net {
   constructor(code, cb) {
-    Object.assign(this, { code, cb, ch: 'draw_' + code, tp: 'bee839/draw/' + code, seen: new Set(), seq: 0, split: 0, n: 0, up: false, api: false, mixed: true, heard: 0, echo: 0, born: Date.now(), pq: Promise.resolve(), ql: 0 });
+    const t = Date.now(); Object.assign(this, { code, cb, tp: 'bee839/draw/' + code, seen: new Set(), n: 0, born: t, heard: 0, need: true, far: false, boss: false, box: [], cur: {}, srv: {}, api: 0, bad: 0, old: null, low: 0, fine: 0, woke: 0 });
     try { this.bc = new BroadcastChannel('gd_' + code); this.bc.onmessage = e => this.got(e.data); } catch (_) {}
-    this.http = /^https?:$/.test(location.protocol); this.poll(); this.mqtt();
+    this.http = /^https?:$/.test(location.protocol); this.lines = BROKERS.map(u => new Line(this, u)); this.beat(t); this.soon(0);
   }
-  got(m, via) {
-    if (!m || typeof m !== 'object' || !m.f) return;
-    if (via) this.heard = Date.now(); if (via === 'mq') this.echo = this.heard;
-    if (m.f === ME.id || this.seen.has(m.i)) return;
-    this.seen.add(m.i); if (this.seen.size > 4000) this.seen = new Set([...this.seen].slice(-1500));
-    this.cb(m);
+  get mask() { return this.lines.reduce((m, l, i) => m | (l.up ? 1 << i : 0), 0); }      // 邊幾條線通，每條一個 bit
+  get up() { return this.mask > 0; }
+  got(m, age = 0) {                 // age = 喺後備伺服器擺咗幾耐
+    if (!m || typeof m !== 'object' || !m.f || m.f === ME.id || this.seen.has(m.i)) return;
+    this.seen.add(m.i); if (this.seen.size > 5000) this.seen = new Set([...this.seen].slice(-2000));
+    if (m.k === 'R' && age > 4000) this.keep(m, age); else this.cb(m, age);
   }
-  // crit = 一定要到（行晒所有路）；其他（筆觸、報到）喺人人都有 MQTT 嗰陣唔使再經伺服器
+  mail(b, kept) { if (!b.length) return; let m; try { m = JSON.parse(dec.decode(b)); } catch (_) { return; } if (kept) this.keep(m, Date.now() - m.at); else this.got(m); }
+  // 房主留低嘅房間資料：有人應就唔使用，冇人應（房主去咗 WhatsApp 叫人）先攞嚟頂住
+  keep(m, age) { if (m && m.k === 'R' && m.r && age < 1800000 && !(this.old && this.old.at > m.at)) { this.old = { r: m.r, at: m.at, age }; this.cb({ k: '_old' }); } }
+  ready(l) { const t = Date.now(); for (const e of this.box) if (t - e.t < 7000 && e.k !== 'p') l.pub(e.b, e.keep); this.cb({ k: '_up' }); }      // 新線通咗：斷線嗰陣講過嘅嘢補返一次
+  // crit = 緊要，行後備嗰陣即刻送，唔等下一轉
   send(m, crit) {
-    if (this.dead) return; Object.assign(m, { i: ME.id + (this.n++).toString(36) + '.' + this.born.toString(36), f: ME.id, at: Date.now(), q: this.up ? 1 : 0 });
-    const s = JSON.stringify(m);
+    if (this.dead) return; const t = Date.now(); Object.assign(m, { i: ME.id + (this.n++).toString(36) + '.' + this.born.toString(36), f: ME.id, at: t, q: this.mask });
+    const s = JSON.stringify(m), e = { k: m.k, s, b: enc.encode(s), t, keep: m.k === 'R', crit, got: new Set() };
     if (this.bc) try { this.bc.postMessage(m); } catch (_) {}
-    if (this.up) try { this.cli.publish(this.tp, s); } catch (_) {}
-    if (this.http && (crit || !this.up || this.mixed) && (crit || this.ql < 10)) this.post(s);
+    for (const l of this.lines) l.pub(e.b, e.keep);
+    if (/^(R|T|p|hi|need)$/.test(m.k)) this.box = this.box.filter(x => x.k !== m.k);                    // 呢幾種淨係最新嗰個有用
+    this.box.push(e); while (this.box.length > 260 || t - this.box[0].t > 12000) this.box.shift();
+    if (crit && this.need) this.soon(10);
   }
-  post(s) {
-    this.ql++;
-    this.pq = this.pq.then(() => fetch('/api/room?channel=' + this.ch, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: s, keepalive: s.length < 60000 })).then(r => { if (r.ok) this.api = true; }, () => {}).then(() => { this.ql--; });
-  }
-  async poll() {
-    clearTimeout(this.pt); if (this.dead || !this.http) return;
-    // Vercel 冇駁 Redis 嗰陣可能開咗幾部伺服器，各有各記：序號會跳返轉頭。嗰陣（同啱啱入房）就每次攞晒最近嗰批，睇過嘅會自動跳過
-    const my = this.pn = (this.pn || 0) + 1, wide = this.seq < 1 || Date.now() < this.split; let soon = false;
+  soon(ms) { if (this.dead || !this.http) return; if (this.busy) { this.more = this.more || ms < 100; return; } const at = Date.now() + ms; if (this.due && this.due <= at) return; clearTimeout(this.pt); this.due = at; this.pt = setTimeout(() => this.sync(), ms); }
+  // Vercel 可能同時開幾部伺服器，各有各記：分開記住喺邊部睇到第幾條，自己嘅訊息就送到每部都有為止
+  async sync() {
+    this.due = 0; if (this.dead || this.busy) return; this.busy = 1; this.more = false;
+    const t = Date.now(), all = this.need, live = Object.keys(this.srv).filter(s => t - this.srv[s] < 25000);
+    const out = this.box.filter(e => t - e.t < (e.crit ? 12000 : 8000) && (all || /^(R|hi|bye)$/.test(e.k)) && (!e.got.size || live.some(s => !e.got.has(s)))), ac = this.ac = new AbortController(), to = setTimeout(() => ac.abort(), 6000);
+    let ok = false;
     try {
-      const r = await fetch(`/api/room?channel=${this.ch}&since=${wide ? 0 : this.seq}`, { cache: 'no-store' }), j = r.ok ? await r.json() : null;
+      const r = await fetch('/api/draw?c=' + this.code, { method: 'POST', cache: 'no-store', signal: ac.signal, headers: { 'Content-Type': 'application/json' }, body: `{"f":"${ME.id}","c":${JSON.stringify(this.cur)},"m":[${out.map(e => e.s).join()}]}` }), j = r.ok ? await r.json() : null;
       if (this.dead) return;
-      if (j && j.ok && Array.isArray(j.messages)) {
-        this.api = true; this.heard = Date.now(); const now = Date.parse(r.headers.get('date')) || 0, seq = Number(j.seq) || 0;
-        for (const it of j.messages) {
-          const d = it.data, age = now ? now - it.ts : Infinity;
-          if (!wide || age < 15000) this.got(d, 'api');                   // 太舊嘅訊息可能係之前用過同一個房號嘅人
-          else if (d && age < 1800000) { if (d.k === 'R') this.old = d.r; else if (d.k === 'bye' && !d.soft && this.old && d.f === this.old.host) this.old = null; }   // 房主可能行開咗：記低間房最後係點
-        }
-        if (seq < this.seq) { soon = Date.now() > this.split; this.split = Date.now() + 60000; } this.seq = seq;
-      }
-    } catch (_) {}
-    if (my === this.pn) this.pt = setTimeout(() => this.poll(), soon ? 50 : (!this.up || this.mixed ? (!this.up && Date.now() < this.split ? 450 : 750) : 4500) * (document.hidden ? 4 : 1));
+      if (j && j.ok) { ok = true; this.heard = this.api = this.srv[j.me] = Date.now(); this.cur[j.me] = j.n; for (const e of out) e.got.add(j.me); if (j.r) this.keep(j.r[1], j.r[0]); for (const [age, m] of j.m) this.got(m, age); }
+    } catch (_) {} finally { clearTimeout(to); this.busy = 0; }
+    this.bad = ok ? 0 : this.bad + 1; if (this.dead) return;
+    this.soon(this.more && this.bad < 2 ? 10 : (this.need ? Math.min(5000, (this.up && !this.boss ? 900 : 500) * 2 ** this.bad) : this.boss ? 3000 : 12000) * (document.hidden ? 3 : 1));
   }
-  async mqtt() {
-    try { await loadJS(MQTT_JS); } catch (_) { return; }
-    if (this.dead || typeof mqtt === 'undefined') return;
-    try {
-      const c = this.cli = mqtt.connect(BROKER, { clientId: 'gd_' + ME.id + uid(), clean: true, connectTimeout: 6000, reconnectPeriod: 2500, keepalive: 20 });
-      c.on('connect', () => c.subscribe(this.tp, e => { if (!e && !this.dead) { this.up = true; this.echo = Date.now(); this.cb({ k: '_up' }); } }));
-      c.on('message', (_t, p) => { let m; try { m = JSON.parse(new TextDecoder().decode(p)); } catch (_) { return; } this.got(m, 'mq'); });
-      c.on('close', () => { this.up = false; }); c.on('error', () => {});
-    } catch (_) {}
+  beat(t) {
+    const [a, b, c] = this.lines; a.beat(t); b.beat(t);
+    if (a.up && b.up && !this.far) { this.low = 0; this.fine = this.fine || t; } else { this.fine = 0; this.low = this.low || t; }
+    if (c.now || c.next ? !(this.fine && t - this.fine > 20000) : this.low && t - this.low > 2500) c.beat(t); else c.shut();
   }
-  // MQTT 會聽返自己把聲；太耐冇回音 = 條線其實斷咗
-  check() { if (this.up && Date.now() - this.echo > 11000) { this.up = false; try { this.cli.reconnect(); } catch (_) {} } }
-  wake(away) { this.poll(); if (this.cli && (!this.up || away > 12000)) { this.up = false; try { this.cli.reconnect(); } catch (_) {} } }
-  state() { return this.up || this.api ? 'ok' : Date.now() - this.born > 9000 ? 'bad' : 'wait'; }
+  set(need, far) { this.far = far; if (need && !this.need) { this.need = true; this.soon(0); } this.need = need; }
+  wake(away) { const t = Date.now(); if (t - this.woke < 400) return; this.woke = t; this.bad = 0; if (away > 800 && this.ac) this.ac.abort(); for (const l of this.lines.slice(0, 2)) l.wake(away); this.need = true; this.soon(0); }
+  state() { const t = Date.now(); return this.up || t - this.api < 8000 ? 'ok' : t - Math.max(this.born, this.heard) > 9000 ? 'bad' : 'wait'; }
   bye(m) {
-    m = Object.assign(m, { i: ME.id + 'bye' + uid(), f: ME.id, at: Date.now(), q: 0 }); const s = JSON.stringify(m);
+    Object.assign(m, { i: ME.id + 'bye' + uid(), f: ME.id, at: Date.now(), q: 0 }); const s = JSON.stringify(m), b = enc.encode(s);
     if (this.bc) try { this.bc.postMessage(m); } catch (_) {}
-    if (this.up) try { this.cli.publish(this.tp, s); } catch (_) {}
-    if (this.http) try { navigator.sendBeacon('/api/room?channel=' + this.ch, new Blob([s], { type: 'application/json' })); } catch (_) {}
+    for (const l of this.lines) l.pub(b);
+    if (this.http) try { navigator.sendBeacon('/api/draw?c=' + this.code, new Blob([`{"f":"${ME.id}","c":{},"m":[${s}]}`], { type: 'application/json' })); } catch (_) {}
   }
-  close() { this.dead = true; clearTimeout(this.pt); if (this.bc) this.bc.close(); if (this.cli) { const c = this.cli; setTimeout(() => { try { c.end(true); } catch (_) {} }, 300); } }
+  close(wipe) { if (wipe) for (const l of this.lines) if (l.now) l.tx(l.now, pack(49, str(this.tp), [0])); this.dead = true; clearTimeout(this.pt); if (this.bc) this.bc.close(); setTimeout(() => this.lines.forEach(l => l.shut()), 300); }      // wipe = 房入面冇人喇，執走留低嗰份資料
 }
 
 /* ───────── 連線房 ─────────
    每份資料淨係一個人寫，就唔會打交：
      R 房間（名單、分數、輪到邊個）＝ 房主寫；T 呢一鋪（格仔、時間、邊個估中）同筆觸 ＝ 畫家寫。
    題目淨係畫家部機知，估得啱唔啱都係畫家部機判，完咗先公開。房主走咗，下一個喺度嘅人自動接手。 */
-const REVEAL = 7000, PICK = 15000, AWAY = 12000, MAXP = 12;
+const REVEAL = 7000, PICK = 15000, AWAY = 15000, MAXP = 10;
 const CFG0 = { n: 2, sec: 80, lv: 0, cats: [], own: [], only: 0 };
 const url = code => { try { history.replaceState(null, '', location.pathname + (code ? '?room=' + code : '')); } catch (_) {} };
 const linkOf = code => location.origin + location.pathname + '?room=' + code;
@@ -975,10 +1052,11 @@ const linkOf = code => location.origin + location.pathname + '?room=' + code;
 class Online {
   constructor(code, { make, back } = {}) {
     const t = Date.now();
-    Object.assign(this, { code, back, R: null, T: null, sec: null, last: {}, lag: {}, mq: {}, gone: {}, gal: [], sent: {}, judged: {}, born: t, grace: t, fine: t, beat: t, tP: t, tR: 0, tT: 0, tH: 0, tF: 0, tN: 0, tS: 0, nextAt: 0, si: 0, sk: 0, lagAt: 0, late: [] });
+    Object.assign(this, { code, back, fresh: !!make, newest: {}, upAt: 0, cut: 0, R: null, T: null, sec: null, last: {}, lag: {}, odd: {}, mq: {}, gone: {}, gal: [], sent: {}, judged: {}, born: t, grace: t, fine: 0, beat: t, tP: t, tR: 0, tT: 0, tH: 0, tF: 0, tN: 0, tS: 0, nextAt: 0, si: 0, sk: 0, lagAt: 0, late: [] });
     if (make) this.R = { ep: 1, v: t, host: ME.id, own: ME.id, ph: 'lobby', cfg: { ...CFG0, ...store.get('cfg', {}) }, ps: [{ ...this.card(), s: 0, on: 1 }], rd: 0, tn: 0, tid: '', dr: '', q: [], used: [], ban: [], fin: null };
     sess.set('room', { code, at: t }); url(code); V.open(); kai(WORDS.map(w => w.w).join(''), true);
-    this.net = new Net(code, m => { try { this.recv(m); } catch (e) { console.error('recv', m && m.k, e); } });
+    // 個版收埋咗，瀏覽器會將計時器較到好慢；有訊息嚟就順手行一下節拍，唔使等
+    this.net = new Net(code, (m, age = 0) => { try { this.recv(m, age); const now = Date.now(); if (now - this.beat > 700 && G === this) this.tick(now); } catch (e) { console.error('recv', m && m.k, e); } });
     this.hi(); this.fl = setInterval(() => this.flush(), 60);
     if (this.R) { this.save(); this.paint(); } else this.seek();
   }
@@ -988,21 +1066,27 @@ class Online {
   who(id) { return this.R && this.R.ps.find(p => p.id === id); }
   name(id) { const p = this.who(id); return p ? p.n : '有人'; }
   knows() { return this.mine || !!(this.T && this.T.ok && this.T.ok.some(o => o.id === ME.id)); }
-  hi() { this.tH = Date.now(); this.net.send({ k: 'hi', p: this.card(), lost: this.R ? 0 : 1 }, true); }
-  ping() { this.tP = Date.now(); this.net.send({ k: 'p', p: this.card() }); }
+  // o = 呢間房係邊個開嘅：萬一兩班人撞正同一個房號，都唔會搞亂
+  hi() { this.tH = Date.now(); this.net.send({ k: 'hi', p: this.card(), lost: this.R ? 0 : 1, o: this.R ? this.R.own : 0 }, true); }
+  ping() { this.tP = Date.now(); this.net.send({ k: 'p', p: this.card(), o: this.R ? this.R.own : 0 }); }
 
   /* —— 收訊息 —— */
-  recv(m) {
+  recv(m, age) {
     const now = Date.now();
-    if (m.k === '_up') { this.ping(); if (!this.R) this.hi(); return; }
-    this.last[m.f] = now; this.mq[m.f] = m.q; delete this.gone[m.f]; this.lag[m.f] = Math.min(this.lag[m.f] ?? Infinity, now - m.at);
+    if (m.k === '_up') { this.upAt = this.upAt || now; this.ping(); if (!this.R) this.hi(); return; }
+    if (m.k === '_old') return this.clash();
+    // 行後備嘅訊息可能遲幾秒先到，次序都會亂：用佢講嘢嗰刻計，舊聞唔會蓋過新聞
+    const f = m.f, lag = now - age - m.at; let best = Math.min(this.lag[f] ?? Infinity, lag);
+    if (lag - best < 9000) this.odd[f] = 0; else if (!this.odd[f]) this.odd[f] = now; else if (now - this.odd[f] > 4000) { best = lag; this.newest[f] = this.odd[f] = 0; }      // 連續幾秒都差咁遠 = 佢部機校過鐘；得一陣就係積落嘅舊訊息
+    this.lag[f] = best; const late = m.at < (this.newest[f] || 0);
+    this.last[f] = Math.max(this.last[f] || 0, now - age - (lag - best)); if (!late) { this.newest[f] = m.at; this.mq[f] = m.q; delete this.gone[f]; }
     const R = this.R;
     if (m.k === 'R') return this.onR(m.r);
     if (m.k === 'full' && m.to === ME.id && !this.who(ME.id)) return leave('呢間房滿咗（最多 ' + MAXP + ' 人）');
     if (!R) return;
     switch (m.k) {
       case 'hi': case 'p': {
-        const isHi = m.k === 'hi';
+        const isHi = m.k === 'hi'; if (m.o && m.o !== R.own) break;
         if (this.host) { const ch = this.join(m.p); if (ch || (isHi && now - this.tR > 400)) this.bump(); }
         else if (isHi && m.lost && m.f === R.host) { const r = R.ps.findIndex(p => p.id === ME.id); setTimeout(() => { if (this.R === R && !this.net.dead) this.net.send({ k: 'R', r: R }, true); }, 60 + Math.max(0, r) * 180); }   // 房主刷新咗頁面：俾返份資料佢
         if (isHi && m.lost && this.mine && this.T && now - this.tN > 700) { this.tN = now; this.castT(true); this.sendFrom(0); }
@@ -1015,14 +1099,14 @@ class Online {
       case 'j': if (m.f === R.dr && m.tid === R.tid) this.onVerdict(m); break;
       case 'c': if (!m.gh || (m.tid === R.tid && this.knows())) { V.line({ who: this.name(m.f), t: String(m.x).slice(0, 40) }); Snd.play('pop'); } break;
       case 'bye':
-        this.gone[m.f] = now + (m.soft ? 5000 : 0);
+        if (late) break; this.gone[m.f] = now + (m.soft ? 5000 : 0);
         if (this.host && !m.soft) { const p = this.who(m.f); if (p) { if (R.ph === 'play') p.on = 0; else R.ps = R.ps.filter(x => x !== p); this.bump(); } }
         break;
     }
   }
   onR(r) {
     if (!r || !Array.isArray(r.ps) || !r.cfg || !Array.isArray(r.ban)) return;
-    const o = this.R;
+    const o = this.R; if (o && r.own !== o.own) return;
     if (o && !(r.ep > o.ep || (r.ep === o.ep && (r.host === o.host ? r.v > o.v : r.host < o.host)))) { if (this.host && r.host !== ME.id && Date.now() - this.tR > 900) this.castR(true); return; }
     if (r.ban.includes(ME.id)) return leave('房主請咗你離開呢間房');
     this.R = r; if (!o || o.tid !== r.tid || o.ph !== r.ph) this.turn(o);
@@ -1064,12 +1148,12 @@ class Online {
   hostTick(now) {
     const R = this.R; let ch = false;
     for (const p of R.ps) {
-      const g = this.gone[p.id], on = p.id === ME.id || (now - Math.max(this.last[p.id] || 0, this.grace) < AWAY && !(g && now > g)) ? 1 : 0;
+      const g = this.gone[p.id], on = p.id === ME.id || (now - Math.max(this.last[p.id] || 0, this.grace, this.fine) < AWAY && !(g && now > g)) ? 1 : 0;
       if (p.on !== on) { p.on = on; ch = true; }
     }
     if (R.ph === 'lobby') {
-      const n = R.ps.length; R.ps = R.ps.filter(p => p.on || now - Math.max(this.last[p.id] || 0, this.grace) < 60000); if (n !== R.ps.length) ch = true;
-      const own = this.who(R.own); if (R.own !== ME.id && own && own.on) { this.bump(r => { r.host = r.own; r.ep++; }); return; }   // 開房嗰個返咗嚟，交返房俾佢
+      const n = R.ps.length; R.ps = R.ps.filter(p => p.on || now - Math.max(this.last[p.id] || 0, this.grace, this.fine) < 60000); if (n !== R.ps.length) ch = true;
+      const own = this.who(R.own); if (R.own !== ME.id && own && own.on && now - (this.last[R.own] || 0) < 6000) { this.bump(r => { r.host = r.own; r.ep++; }); return; }   // 開房嗰個返咗嚟，交返房俾佢
     }
     if (ch) this.bump(); else if (now - this.tR > 5000) this.castR();
     if (R.ph !== 'play') return;
@@ -1084,7 +1168,7 @@ class Online {
       if (dr && dr.on && !fin && !(T && T.st === 'end')) this.bump(r => { r.wait = 0; }); else this.advance(); return;
     }
     if (fin) { if (!this.nextAt) this.nextAt = now + REVEAL; else if (now >= this.nextAt) this.advance(); return; }
-    const quiet = now - Math.max(this.last[R.dr] || 0, this.grace, this.turnAt), gone = this.gone[R.dr];
+    const quiet = now - Math.max(this.last[R.dr] || 0, this.grace, this.fine, this.turnAt), gone = this.gone[R.dr];
     if (R.dr !== ME.id && (quiet > AWAY || (gone && now > gone) || (T && T.st === 'draw' && now > this.end + 9000) || (!T && now - this.turnAt > PICK + 9000))) { this.nextAt = now + 3000; this.bump(r => { r.fin = { tid: r.tid, why: 'gone', g: {} }; }); }
   }
   // 唔係房主：睇住房主仲喺唔喺度，唔喺就接手（先要肯定唔係自己斷線）
@@ -1158,7 +1242,7 @@ class Online {
   say(x) {
     const R = this.R, T = this.T; if (!R) return;
     // 有時幅畫行先到、「開始畫」個通知遲到：見到有筆觸就當估，費事將答案當傾偈講晒出去
-    if ((T && T.st === 'draw' || this.inked()) && !this.knows()) { const g = uid(); this.sent[g] = { x, at: Date.now(), n: 1 }; V.line({ id: g, who: ME.n, t: x, c: 'wait' }); this.net.send({ k: 'g', tid: R.tid, g, x }, true); return; }
+    if ((T && T.st === 'draw' || this.inked()) && !this.knows()) { const g = uid(); this.sent[g] = { x, at: Date.now(), t: Date.now(), n: 1 }; V.line({ id: g, who: ME.n, t: x, c: 'wait' }); this.net.send({ k: 'g', tid: R.tid, g, x }, true); return; }
     V.line({ who: ME.n, t: x }); this.net.send({ k: 'c', x, gh: T && T.st === 'draw' ? 1 : 0, tid: R.tid }, true);
   }
   inked() { const T = this.T; return this.R.ph === 'play' && !this.mine && (!T || T.st === 'pick') && !!(V.paper.log.length || this.late.length); }
@@ -1167,7 +1251,7 @@ class Online {
     if (T.st !== 'draw' || T.ok.some(o => o.id === m.f)) { if (Date.now() - this.tT > 300) this.castT(true); return; }
     if (this.judged[m.g]) { this.net.send({ ...this.judged[m.g] }, true); return; }
     const x = String(m.x).slice(0, 24), r = judge(x, this.sec);
-    if (r.v === 'ok') { const k = { id: m.f, g: m.g, p: guessPts((this.end - Date.now()) / T.tot, T.ok.length, T.lv) }; this.edit({ ok: [...T.ok, k] }); this.hitLine(k, true); return; }
+    if (r.v === 'ok') { const k = { id: m.f, g: m.g, p: guessPts((this.end - Date.now() + clamp(m.w | 0, 0, 20000)) / T.tot, T.ok.length, T.lv) }; this.edit({ ok: [...T.ok, k] }); this.hitLine(k, true); return; }
     this.judged[m.g] = { k: 'j', tid: T.tid, g: m.g, to: m.f, x, v: r.v, n: r.n }; this.net.send({ ...this.judged[m.g] }, true);
     V.line({ id: m.g, who: p.n, t: x + (r.v === 'near' ? '　好近喇' : ''), c: r.v === 'near' ? 'near' : '' });
   }
@@ -1176,7 +1260,7 @@ class Online {
     V.line({ id: m.g, who: this.name(m.to), t: m.x + (near ? `　啱咗 ${m.n} 個字` : ''), c: near ? 'near' : '' });
   }
   guessTick(now) {
-    for (const g in this.sent) { const s = this.sent[g]; if (now - s.at > 2600) { if (s.n++ > 3) { V.line({ id: g, who: ME.n, t: s.x }); delete this.sent[g]; continue; } s.at = now; this.net.send({ k: 'g', tid: this.R.tid, g, x: s.x }, true); } }
+    for (const g in this.sent) { const s = this.sent[g]; if (now - s.at > 2600) { if (s.n++ > 7) { V.line({ id: g, who: ME.n, t: s.x }); delete this.sent[g]; continue; } s.at = now; this.net.send({ k: 'g', tid: this.R.tid, g, x: s.x, w: now - s.t }, true); } }
     // 幅畫有冇漏：同畫家報嘅數目對一對，唔夠就叫佢補返
     const T = this.T, L = V.paper.log, late = this.inked(); if (!late && (!T || T.st === 'pick')) return;
     const op = L[L.length - 1], behind = late || this.late.length || L.length < T.n || (op && L.length === T.n && ((op[3] || []).length < T.z || (T.e && !op.end)));
@@ -1186,7 +1270,7 @@ class Online {
   /* —— 筆觸 —— [第幾個動作, 由第幾個數開始, 頭, 數, 完咗未] */
   flush(force) {
     if (!this.mine || !this.T || this.T.st === 'pick') return;
-    const now = Date.now(); if (!force && now - this.tF < (this.net.up && !this.net.mixed ? 110 : 420)) return;
+    const now = Date.now(); if (!force && now - this.tF < (this.net.up ? 110 : 400)) return;
     const L = V.paper.log, s = [];
     while (this.si < L.length) {
       const op = L[this.si], d = op[3] || [], end = op[0] || op.end || this.si < L.length - 1 ? 1 : 0;
@@ -1217,11 +1301,16 @@ class Online {
 
   /* —— 節拍 —— */
   tick(now) {
-    if (now - this.beat > 4000) this.grace = now; this.beat = now;                      // 啱啱由背景返嚟：俾少少時間聽返大家把聲
-    const N = this.net; N.check(); if (now - N.heard > 7000) this.fine = now;
-    if (now - this.tP > 4000) this.ping();
+    // 計時器停過 = 部機瞓過覺（有啲瀏覽器返嚟唔會出聲）：即刻重駁，俾少少時間聽返大家把聲
+    const nap = now - this.beat; this.beat = now; if (nap < -3000) return location.reload();      // 部機個鐘俾人較返後，計時會全部卡住：重新載入，自動入返房
+    if (nap > 4000) { this.grace = now; if (!document.hidden) this.net.wake(nap); }
+    const N = this.net; N.beat(now); if (now - N.heard > 6000) this.fine = now;           // 自己斷緊線：唔好賴人哋走咗
+    if (now - this.tP > 3500) this.ping();
     if (!this.R) return this.seek(now);
-    N.mixed = now - this.born < 6000 || this.R.ps.some(p => p.on && p.id !== ME.id && !this.mq[p.id]);
+    // 幾時要加行後備：啱啱入房、自己冇線、同某個人冇共同嘅線、或者有人突然冇晒聲
+    const pals = this.R.ps.filter(p => p.on && p.id !== ME.id), far = now - this.born > 3000 && pals.some(p => !(this.mq[p.id] & N.mask));
+    N.boss = this.host || this.mine; N.set(now - this.born < 6000 || !N.up || far || pals.some(p => now - Math.max(this.last[p.id] || 0, this.grace) > 6500), far);
+    this.signal(now); if (!this.who(ME.id) && this.knock(now)) return;
     this.host ? this.hostTick(now) : this.watch(now);
     const R = this.R, T = this.T; if (this.net.dead) return;
     if (R.ph === 'lobby') return this.netLine();
@@ -1229,26 +1318,46 @@ class Online {
     this.mine ? this.drawTick(now) : this.guessTick(now);
     const fin = R.fin && R.fin.tid === R.tid; V.time(T && T.st !== 'end' && !fin && !R.wait ? Math.max(0, this.end - now) : null, T && T.tot || PICK, T && T.st === 'pick' && !this.mine);
   }
+  // 房主冇反應，多數係去咗 WhatsApp 叫人（部機會凍住呢版）：用佢留低嘅房間資料頂住先，佢返嚟自動交返俾佢
+  stand(g) {
+    if (!g || g.ph !== 'lobby' || !Array.isArray(g.ps) || !g.cfg || !Array.isArray(g.ban) || g.ban.includes(ME.id)) return false;
+    const now = Date.now(), ps = g.ps.filter(p => p.id !== ME.id).map(p => ({ ...p, on: 0 })); if (ps.length >= MAXP) return false;
+    this.R = { ...g, host: ME.id, ep: g.ep + 1, v: now, ps: [...ps, { ...this.card(), s: 0, on: 1 }] };
+    this.grace = this.fine = now - AWAY; this.bump(); toast('房主行開咗，暫時由你睇住間房', 4200); return true;
+  }
+  // 見到間房，但係未入到名單：繼續敲門。成間房都冇人出聲，就自己頂住，或者當搵唔到
+  knock(now) {
+    const R = this.R, quiet = now - Math.max(this.grace, this.fine, ...R.ps.map(p => this.last[p.id] || 0)); if (now - this.tH > 2000) this.hi();
+    if (quiet > (this.net.up ? 4500 : 7000) && this.stand(R)) return true; if (quiet < 20000) return false; this.R = null; this.sk0 = undefined; return true;
+  }
   seek(now = Date.now()) {
     const t = now - this.born;
     if (this.back && t > 3200) { const r = this.back; this.back = null; r.ep++; r.host = ME.id; r.v = now; if (!r.ps.some(p => p.id === ME.id)) return; this.R = r; this.turn({ ph: r.ph }); this.bump(); return; }   // 冇人應：用返刷新之前嘅資料繼續
-    // 房主去咗 WhatsApp 叫人，部機會凍住呢版：等咗 6 秒冇人應，就用佢留低嘅房間資料開住先，佢返嚟自動交返俾佢
-    const g = this.net.old; if (!this.back && t > 6000 && g && g.ph === 'lobby' && Array.isArray(g.ps) && g.cfg && Array.isArray(g.ban) && !g.ban.includes(ME.id)) {
-      this.R = { ...g, host: ME.id, ep: g.ep + 1, v: now, ps: [...g.ps.filter(p => p.id !== ME.id).map(p => ({ ...p, on: 0 })).slice(0, MAXP - 1), { ...this.card(), s: 0, on: 1 }] };
-      this.grace = now - AWAY; this.bump(); toast('房主行開咗，暫時由你睇住間房', 4200); return;
-    }
+    // 等咗幾秒都冇人應（房主最後一次出聲已經係 12 秒前，就唔使等咁耐；行緊後備就等耐啲）
+    const old = this.net.old; if (!this.back && old && old.age < 600000 && t > (old.age > 12000 && this.upAt && now - this.upAt > 1500 ? 2500 : this.net.up ? 4500 : 7000) && this.stand(old.r)) return;
     if (now - this.tH > 2500) this.hi();
     const bad = t > 10000 && !this.back; if (this.sk0 === bad) return; this.sk0 = bad; $('#room').classList.add('seek'); $('#roomT').textContent = bad ? '搵唔到房主' : '入緊房…'; slots($('#codeBox'), [...this.code]);
     $('#net').textContent = bad ? (this.net.state() === 'bad' ? '連唔到線，睇下你部機有冇上到網。' : `${this.code} 號房而家冇人應。睇下房號啱唔啱，或者叫房主打開返個遊戲，通咗會自動入房。`) : '搵緊房主…'; $('#net').className = 'net' + (bad ? ' bad' : '');
+    if (bad) $('#net').append(el('button', { type: 'button', onclick: () => this.info() }, '睇下邊條線通'));
     $('#start').textContent = '返主頁'; $('#start').disabled = false; $('#start').onclick = () => leave(); show('room');
   }
+  // 開房撞正人哋用緊嘅房號（好少有）：靜靜雞換過個
+  clash() { const o = this.net.old, R = this.R; if (this.fresh && G === this && R && R.own === ME.id && o.r.own !== ME.id && o.age < 900000 && R.ps.length < 2 && Date.now() - this.born < 5000) { this.quit(true); begin(new Online(String(1000 + rnd(9000)), { make: true })); } }
   netLine() {
-    const s = this.net.state(); V.part('net', s, () => { const n = $('#net'); n.className = 'net' + (s === 'bad' ? ' bad' : ''); n.textContent = s === 'ok' ? '' : s === 'wait' ? '連線中…' : '呢度連唔到線，朋友暫時入唔到嚟。'; });
+    const s = this.net.state(); V.part('net', s, () => { const n = $('#net'); n.className = 'net ' + s; n.replaceChildren(el('button', { type: 'button', onclick: () => this.info() }, s === 'ok' ? '連線正常' : s === 'wait' ? '連線中…' : '呢度連唔到線，朋友暫時入唔到嚟')); });
+  }
+  signal(now) {                     // 玩緊嗰陣自己斷咗線：講聲，駁返又講聲
+    const ok = this.net.state() === 'ok'; if (ok) { if (this.cut && now - this.cut > 2500) toast('駁返喇'); this.cut = 0; } else this.cut = this.cut || now;
+    $('#weak').hidden = !(this.cut && now - this.cut > 2500);
+  }
+  info() {
+    const N = this.net, say = (l, i) => l.up ? `通，${l.ms ? '來回 ' + l.ms + ' 毫秒' : '啱啱駁到'}` : l.now || l.next ? '駁緊…' : i > 1 && !N.low ? '有需要先開' : '未駁到，陣間再試';
+    ask('連線', '幾條路一齊行，有一條通就玩到。', ['知道'], el('ul.lines', null, [...N.lines.map((l, i) => [['第一條線', '第二條線', '備用線'][i], say(l, i)]), ['網頁後備', Date.now() - N.api < 15000 ? '通' : '未通']].map(([a, b]) => el('li', null, el('b', null, a), el('span', null, b)))));
   }
   wake(away) { this.grace = Date.now(); this.net.wake(away); this.hi(); }
   hide() { this.net.bye({ k: 'bye', soft: 1 }); if (this.mine && this.T) this.keepTurn(); this.save(); }
   save() { sess.set('R', { code: this.code, at: Date.now(), R: this.R }); }
-  quit() { this.net.bye({ k: 'bye' }); clearInterval(this.fl); this.net.close(); for (const k of ['room', 'R', 'turn']) sess.set(k, null); url(''); }
+  quit(keep) { this.net.bye({ k: 'bye' }); clearInterval(this.fl); $('#weak').hidden = true; this.net.close(!keep && this.host && this.R.ps.filter(p => p.on).length < 2); for (const k of ['room', 'R', 'turn']) sess.set(k, null); url(''); }
 
   /* —— 畫面 —— */
   paint() {
@@ -1279,7 +1388,7 @@ class Online {
     $('#roomT').textContent = host ? '叫齊人就開始' : `${this.name(R.host)} 開嘅房`;
     V.part('code', this.code, c => { slots($('#codeBox'), [...c]); $('#wa').onclick = () => { const t = `嚟玩猜猜畫畫！房號 ${c}，撳條連結就入到房：${linkOf(c)}`; open('https://wa.me/?text=' + encodeURIComponent(t), '_blank', 'noopener'); }; $('#copy').onclick = () => copy(linkOf(c)); drawQR(linkOf(c)); });
     V.part('crew', [R.ps, R.host, host], () => $('#crew').replaceChildren(...R.ps.map(p => el('li' + (p.on ? '' : '.off'), null, avatar(p.a), el('b', { title: p.n }, p.n), el('small', null, !p.on ? '行開咗' : p.id === R.host ? '房主' : p.id === ME.id ? '你' : '準備好'),
-      host && p.id !== ME.id ? el('button.x', { type: 'button', 'aria-label': `請 ${p.n} 離開`, onclick: async () => { if (await ask(`請 ${p.n} 離開？`, '佢用返同一部機就入唔返呢間房。', ['請佢離開', '算啦']) === 1) this.bump(r => { r.ban.push(p.id); r.ps = r.ps.filter(x => x.id !== p.id); }); } }, icon('x')) : null)), on.length < 2 ? el('li.hole', null, '等緊朋友入嚟') : ''));
+      host && p.id !== ME.id ? el('button.x', { type: 'button', 'aria-label': `請 ${p.n} 離開`, onclick: async () => { if (await ask(`請 ${p.n} 離開？`, '佢用返同一部機就入唔返呢間房。', ['請佢離開', '算啦']) === 1) this.bump(r => { r.ban.push(p.id); r.ps = r.ps.filter(x => x.id !== p.id); }); } }, icon('x')) : null)), on.length < 2 ? el('li.hole', null, `等緊朋友入嚟，最多 ${MAXP} 個人`) : ''));
     rules($('#rules'), R.cfg, host ? c => { store.set('cfg', c); this.bump(r => { r.cfg = c; }); } : null); this.netLine();
     const b = $('#start'); b.disabled = !host || on.length < 2; b.textContent = !host ? '等房主撳開始' : on.length < 2 ? '最少兩個人先開得' : `開始（${on.length} 個人）`; b.onclick = () => this.start();
   }
@@ -1536,7 +1645,8 @@ async function newRoom() {
   if (!named()) return; const b = $('#goNew'); b.disabled = true; let code = '';
   for (let k = 0; k < 6; k++) {                 // 避開而家有人用緊嘅房號
     code = String(1000 + rnd(9000));
-    try { const r = await fetch('/api/room?channel=draw_' + code + '&since=0', { cache: 'no-store' }), j = await r.json(), now = Date.parse(r.headers.get('date')) || 0; if (!(j.messages || []).some(m => now - m.ts < 120000)) break; } catch (_) { break; }
+    const c = new AbortController(), t = setTimeout(() => c.abort(), 2500);
+    try { const r = await fetch('/api/draw?c=' + code, { method: 'POST', signal: c.signal, headers: { 'Content-Type': 'application/json' }, body: `{"f":"${ME.id}","c":{},"m":[]}` }), j = await r.json(); if (!j.ok || !(j.m.length || j.r)) break; } catch (_) { break; } finally { clearTimeout(t); }
   }
   b.disabled = false; begin(new Online(code, { make: true }));
 }
@@ -1583,6 +1693,8 @@ async function quit() {
   addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key === 'z' && V.pen.on) { e.preventDefault(); V.pen.undo(); } });
   let away = 0; document.addEventListener('visibilitychange', () => { if (document.hidden) { away = Date.now(); return; } lock(); if (G && G.wake) G.wake(Date.now() - away); });
   addEventListener('pagehide', () => { if (G && G.hide) G.hide(); });
+  const again = () => { if (G && G.net) G.wake(99999); }, C = navigator.connection; let kind = C && C.type;      // 上返網、轉咗 WiFi／4G、由記憶叫返個版出嚟：即刻重駁
+  addEventListener('online', again); addEventListener('pageshow', e => { if (e.persisted) again(); }); document.addEventListener('resume', again); if (C && C.addEventListener) C.addEventListener('change', () => { if (C.type !== kind) { kind = C.type; again(); } });
   setInterval(() => { if (G) G.tick(Date.now()); }, 250);
 
   ME.id = await claim(); home();
