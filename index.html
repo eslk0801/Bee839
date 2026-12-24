@@ -7385,7 +7385,8 @@
         const ease = x => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
         const seg = (t, a, b) => Math.max(0, Math.min(1, (t - a) / (b - a)));
         let t0 = 0, sfx1 = false, sfx2 = false;
-        stage.update = now => {
+        setTimeout(finish, this.T_END + 5000);   // 後備：就算動畫停咗都一定入到去
+        const frame = now => {
           if (!t0) t0 = now;
           const t = now - t0;
           // 1) 大門打開
@@ -7408,6 +7409,7 @@
           fade.style.opacity = String(0.42 * ease(seg(t, 4200, 5600)));
           if (t >= this.T_END) finish();
         };
+        stage.update = now => { try { frame(now); } catch (e) { console.warn('intro', e); stage.update = null; finish(); } };
       },
 
       // 喺真場景入面加一班賓客、籌碼、牌同金粉（播完就拆走）
