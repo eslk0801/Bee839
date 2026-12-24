@@ -1334,7 +1334,7 @@ class Online {
     const t = now - this.born;
     if (this.back && t > 3200) { const r = this.back; this.back = null; r.ep++; r.host = ME.id; r.v = now; if (!r.ps.some(p => p.id === ME.id)) return; this.R = r; this.turn({ ph: r.ph }); this.bump(); return; }   // 冇人應：用返刷新之前嘅資料繼續
     // 等咗幾秒都冇人應（房主最後一次出聲已經係 12 秒前，就唔使等咁耐；行緊後備就等耐啲）
-    const old = this.net.old; if (!this.back && old && old.age < 600000 && t > (old.age > 12000 && this.upAt && now - this.upAt > 1500 ? 2500 : this.net.up ? 4500 : 7000) && this.stand(old.r)) return;
+    const old = this.net.old; if (!this.back && old && t > (old.age > 12000 && this.upAt && now - this.upAt > 1500 ? 2500 : this.net.up ? 4500 : 7000) && this.stand(old.r)) return;
     if (now - this.tH > 2500) this.hi();
     const bad = t > 10000 && !this.back; if (this.sk0 === bad) return; this.sk0 = bad; $('#room').classList.add('seek'); $('#roomT').textContent = bad ? '搵唔到房主' : '入緊房…'; slots($('#codeBox'), [...this.code]);
     $('#net').textContent = bad ? (this.net.state() === 'bad' ? '連唔到線，睇下你部機有冇上到網。' : `${this.code} 號房而家冇人應。睇下房號啱唔啱，或者叫房主打開返個遊戲，通咗會自動入房。`) : '搵緊房主…'; $('#net').className = 'net' + (bad ? ' bad' : '');
