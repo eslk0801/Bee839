@@ -683,7 +683,7 @@
 
     .ct-bub { display: none; }
     .ct-bub.on { display: block; position: absolute; padding: 2px 10px; border-radius: 11px; font-size: 11.5px; white-space: nowrap; background: #1b2259; border: 1.5px solid #5ccaff; color: #fff6e4; z-index: 4; animation: ct-pop .25s ease-out; }
-    .ct-pod .ct-bub.on { left: 50%; bottom: calc(100% - 3px); transform: translateX(-50%); }
+    .ct-pod .ct-bub.on { left: 50%; bottom: -1px; transform: translateX(-50%); }   /* 冚住自己嗰格嘅狀態字，唔好冚隔籬 */
     .ct-pod.l .ct-bub.on { left: 1px; transform: none; }
     .ct-pod.r .ct-bub.on { left: auto; right: 1px; transform: none; }
     .ct-bub.on.raise { background: #0a4a52; border-color: #ffc53d; color: #ffe7a3; }
@@ -5071,7 +5071,7 @@
           <div class="ct-dealer"><div class="ct-dh"></div><div class="ct-cards"></div><div class="ct-dhand"></div></div>
           <div class="ct-seats"></div>
           <div class="ct-spots"></div>
-          <div class="ct-hero"><div class="ct-cards"></div><div class="ct-me"></div><div class="ct-bub"></div></div>
+          <div class="ct-hero"><div class="ct-cards"></div><div class="ct-me"></div></div>
           <div class="ct-fx"></div>
         </div>`;
         this.stage = host.firstElementChild;
@@ -5248,9 +5248,9 @@
         [...layer.children].forEach(el => { if (!shown.has(el.dataset.seat)) el.remove(); });
 
         // 自己
-        const heroEl = this.q('.ct-hero'), [hCards, hMe, hBub] = heroEl.children;
+        const heroEl = this.q('.ct-hero'), [hCards, hMe] = heroEl.children;
         heroEl.style.display = (pick || (!banker && !me)) ? 'none' : '';
-        hCards.style.top = geo.heroY + 'px'; hMe.style.top = geo.meY + 'px'; hBub.style.top = (geo.heroY - 58) + 'px';
+        hCards.style.top = geo.heroY + 'px'; hMe.style.top = geo.meY + 'px';
         let mine = { bet: 0, status: '', tone: 'idle', hand: '' };
         if (!pick && (banker || me)) {
           const h = TableView.myHand();
@@ -5270,7 +5270,6 @@
           this.set(hMe, `<div class="ct-av">${this.ring(turn)}<img src="${AvatarStudio.getUrl(cfg || 0)}" alt=""><b>${banker ? '莊' : me.seat}</b></div>
             <div class="ct-id"><span class="ct-name">${esc(App.nickname)}（你）</span><span class="ct-bet">${fmt$(App.bankroll)}</span></div>
             <span class="ct-st">${esc(line || '等緊')}</span>`);
-          this.speak(hBub, banker ? 0 : me.seat);
           if (!banker) flows.push({ key: me.seat, o: mine, bet: mine.bet, res: results[me.seat], el: hMe, from: this.q('.ct-spots'), betEl: this.q('.ct-spots'), hero: true });
         } else { this.set(hCards, ''); this.set(hMe, ''); }
 
