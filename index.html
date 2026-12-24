@@ -704,7 +704,8 @@
     .ct-on #seatPickBanner, .ct-on #uthTurnHud, .ct-on #comboHighlightPill, .ct-on #hudHandRank { display: none !important; }
     .ct-on #hudResultPill:not(.hidden) { position: fixed; left: 50%; transform: translateX(-50%); bottom: var(--ct-result-bottom, 38%); z-index: 30; max-height: 34vh; overflow: auto; }
     .ct-on.ct-side #hudResultPill:not(.hidden) { left: var(--ct-result-x); width: var(--ct-result-w); top: var(--ct-result-y); bottom: auto; transform: translateY(-50%); }
-    .ct-on.ct-side #hudResultLines { display: none; }   /* 打橫位細：淨係顯示輸贏，牌面枱上已經睇到 */
+    /* 打橫位細、或者做莊（每個座位已經寫住佢嘅輸贏）：結果框淨係顯示總數，唔好遮住座位 */
+    .ct-on.ct-side #hudResultLines, .ct-on.ct-banker #hudResultLines { display: none; }
     /* 打橫：限紅／視角掣擺入房間列中間，唔好撞上面兩個座位 */
     .ct-on.ct-side #hudRoomBar:not(.hidden) ~ #hudTopRow > div:first-child { top: -23px; justify-content: center; gap: 6px; }
     .ct-on.ct-side #rebuyApprovalBar:not(.hidden) ~ #hudTopRow > div:first-child { top: 3px; justify-content: space-between; }
@@ -5305,6 +5306,7 @@
         // 打橫手機上下冇位：結果框放喺自己副牌左邊，唔遮荷官同公牌
         const beside = geo.land && this.size.W >= 880;
         hud.classList.toggle('ct-side', beside);
+        hud.classList.toggle('ct-banker', banker);
         if (beside) {
           put('--ct-result-x', rect.left + (rect.width - this.size.W * this.k) / 2 + 146 * this.k);
           put('--ct-result-w', (geo.cx - 125 - 146) * this.k);   // 唔好壓到 5 張牌嗰副
