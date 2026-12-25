@@ -16,7 +16,7 @@ module.exports = function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
   let b = req.body; if (typeof b === 'string') { try { b = JSON.parse(b); } catch (_) { b = null; } }
   const code = String((req.query && req.query.c) || ''), now = Date.now();
-  if (req.method !== 'POST' || !/^\d{4}$/.test(code) || !b || typeof b !== 'object') return res.status(400).json({ ok: false });
+  if (req.method !== 'POST' || !/^[a-z]?\d{4}$/.test(code) || !b || typeof b !== 'object') return res.status(400).json({ ok: false });
 
   const me = String(b.f || ''), room = getRoom(code, now), { list, ids } = room;
   for (const m of Array.isArray(b.m) ? b.m.slice(0, 300) : []) {

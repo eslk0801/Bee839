@@ -1,0 +1,15 @@
+{
+  "name": "9up 茶餐廳",
+  "short_name": "9up",
+  "description": "淨係得一個人講真話，其他全部 9up。",
+  "lang": "zh-HK",
+  "start_url": "/9up",
+  "scope": "/9up",
+  "display": "standalone",
+  "background_color": "#a9d8c4",
+  "theme_color": "#a9d8c4",
+  "icons": [
+    { "src": "9up-icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "9up-icon.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
