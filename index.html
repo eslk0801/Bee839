@@ -711,6 +711,8 @@
     .ct-on.ct-side #rebuyApprovalBar:not(.hidden) ~ #hudTopRow > div:first-child { top: 3px; justify-content: space-between; }
     .ct-on #hudTablePrompt { font-size: 12px; }
     .ct-on #hudResultPill { padding-top: 3px; padding-bottom: 3px; line-height: 1.3; }
+    /* 做莊：總結框收窄放喺兩邊座位中間，唔撞座位 */
+    .ct-on.ct-banker:not(.ct-side) #hudResultPill:not(.hidden) { width: max-content; max-width: var(--ct-result-max, 90%); }
     .ct-on #actionBar button { min-height: 44px; min-width: 72px; font-size: 14px; }
     /* 下面操作區高度固定：張枱唔會隨住階段忽大忽細 */
     .ct-on #bottomDock { min-height: 122px; justify-content: center; }
@@ -5055,7 +5057,7 @@
       RULES: { tcp: '富貴三寶 · 莊家 Q 高成牌', uth: '德州撲克 · 對莊', sgnn: '三公加牛牛', bj: '廿一點 · Blackjack 賠 3:2' },
       SPOTS: { tcp: ['sixCard', 'pairPlus', 'ante', 'play'], uth: ['trips', 'ante', 'blind', 'play'], sgnn: ['sg', 'nn'], bj: ['pair', 'main'] },
       stage: null, size: null, k: 1, game: '',
-      seen: new Map(), tones: new Map(), wagers: new Map(), bubbles: new Map(),
+      seen: new Map(), tones: new Map(), wagers: new Map(), nets: new Map(), bubbles: new Map(),
 
       active() { return App.viewMode === '2d' && !!this.RULES[App.activeGame]; },
       host() { return document.getElementById('table2DOverlay'); },
@@ -5172,7 +5174,7 @@
         if (!this.active() || host.classList.contains('hidden') || !this.fit()) return;
         const g = App.activeGame, st = Game[g], geo = this.geo();
         if (!st) return;
-        if (this.game !== g) { this.game = g; this.seen.clear(); this.tones.clear(); this.wagers.clear(); this.bubbles.clear(); }
+        if (this.game !== g) { this.game = g; this.seen.clear(); this.tones.clear(); this.wagers.clear(); this.nets.clear(); this.bubbles.clear(); }
         const banker = TableView.isBankerView();
         const pick = !banker && App.tableStage === 'pick_seat';
         const mode = banker ? 'banker' : (pick ? 'pick' : 'player');
@@ -5307,6 +5309,7 @@
         const beside = geo.land && this.size.W >= 880;
         hud.classList.toggle('ct-side', beside);
         hud.classList.toggle('ct-banker', banker);
+        put('--ct-result-max', (geo.colX[1] - geo.colX[0] - 104) * this.k);   // 兩邊座位中間嘅闊度
         if (beside) {
           put('--ct-result-x', rect.left + (rect.width - this.size.W * this.k) / 2 + 146 * this.k);
           put('--ct-result-w', (geo.cx - 125 - 146) * this.k);   // 唔好壓到 5 張牌嗰副
@@ -5361,6 +5364,8 @@
       flow(f) {
         const prevTone = this.tones.get(f.key), prevBet = this.wagers.get(f.key) || 0;
         this.tones.set(f.key, f.o.tone); this.wagers.set(f.key, f.bet);
+        const prevRes = this.nets.get(f.key);
+        this.nets.set(f.key, f.res);
         if (!this.stage.animate || !f.from) return;
         const house = this.point(this.q('.ct-shoe'));
         const decided = f.o.tone === 'win' || f.o.tone === 'lose';
@@ -5374,8 +5379,10 @@
           const color = this.chipColor(f.bet || prevBet);
           if (f.o.tone === 'lose') this.fly(at, house, color, 4);
           else this.fly(house, at, color, 4);
-          if (typeof f.res === 'number' && f.res !== 0) this.float(`${f.res > 0 ? '+' : '-'}${fmt$(Math.abs(f.res))}`, this.point(f.el), f.res > 0 ? 'win' : 'lose');
         }
+        // 贏輸金額一有就飄（開牌嗰下未必同時計好數）
+        if (typeof f.res === 'number' && f.res !== 0 && (f.res !== prevRes || (decided && prevTone !== f.o.tone)))
+          this.float(`${f.res > 0 ? '+' : '-'}${fmt$(Math.abs(f.res))}`, this.point(f.el), f.res > 0 ? 'win' : 'lose');
       },
       fly(from, to, color, count) {
         const fx = this.q('.ct-fx');
@@ -9247,6 +9254,7 @@
         if (this.bc) { try { this.bc.close(); } catch (_) {} this.bc = null; }
         if (this.mqtt) { try { this.mqtt.end(true); } catch (_) {} this.mqtt = null; }
         if (this.peer) { try { this.peer.destroy(); } catch (_) {} this.peer = null; }
+        this.sessionNo = (this.sessionNo || 0) + 1;
         this.connected = false; this.isLocalSolo = false; this.isHost = false; this.roomCode = ''; this.peers.clear(); this.seen.clear(); this.rotateOrder = []; this.pendingRotate = false;
       },
 
@@ -9478,8 +9486,80 @@
         App.soloBots = pool.slice(0, count).map((b, i) => ({ ...b, seat: freeSeats[i] || 0 }));
       },
 
+      // ── 真人做莊：電腦閒家冇自己部機，由莊家呢部機結算，莊家籌碼跟住加減 ──
+      // 派牌嗰陣記低今局嘅電腦閒家同佢哋落嘅注（之後轉莊、有人離枱都照呢份計）
+      botSeats() {
+        const seats = {};
+        Net.peers.forEach(p => { if (p.isBot && p.seat > 0 && p.id !== Net.bankerId) seats[p.id] = { seat: p.seat, name: p.name, bets: { ...p.bets } }; });
+        return { sess: Net.sessionNo, seats };
+      },
+      botPay(r, quiet) {
+        if (r.net) { Ledger.commit([[r.id, r.net], [Net.myId, -r.net]]); App.setBankroll(App.bankroll - r.net); }
+        if (!quiet) World3D.animateSeatSettlement(r.seat, r.net, null, r.det, r.keep);
+      },
+      botSummary(lead, list) {
+        const total = -list.reduce((a, r) => a + r.net, 0);
+        const mixed = Array.from(Net.peers.values()).some(p => !p.isBot && p.id !== Net.myId && p.seat > 0);
+        if (total > 0) Sound.win(); else if (total < 0) Sound.lose();
+        this.showResult(`👑 ${lead}莊家${mixed ? '對電腦閒家' : ''}淨${total >= 0 ? '贏' : '賠'} ${fmt$(Math.abs(total))}`,
+          list.map(r => `${r.seat}號 ${r.name} (${r.hand})：${r.net >= 0 ? '+' : ''}${fmt$(r.net)}`));
+      },
+      // 德州：開牌時計好每個電腦閒家嘅數，跟住巡枱逐個入帳
+      uthPrepareBots() {
+        const U = this.uth, bank = U.botBank;
+        if (!bank || bank.sess !== Net.sessionNo || U.botResults) return;
+        const dEv = evalBest5([...U.dealerCards, ...U.board]);
+        U.botResults = Object.entries(bank.seats).filter(([id]) => U.rHands[id]).map(([id, s]) => {
+          const bets = { ante: 0, blind: 0, trips: 0, play: 0, ...s.bets }, folded = U.rActs[id] === 'fold';
+          const pEv = evalBest5([...U.rHands[id], ...U.board]);
+          const { ret, spotDetails } = this.uthPayout(bets, pEv, dEv, folded);
+          return { id, seat: s.seat, name: s.name, hand: folded ? '棄牌' : pEv.name, det: spotDetails, net: Math.round(ret - bets.ante - bets.blind - bets.trips - bets.play) };
+        }).sort((a, b) => a.seat - b.seat);
+      },
+      uthPayBot(id, quiet) {
+        const r = (this.uth.botResults || []).find(x => x.id === id);
+        if (!r || r.paid) return 0;
+        r.paid = true; this.botPay(r, quiet);
+        return -r.net;
+      },
+      uthBankerSummary() {
+        const list = this.uth.botResults;
+        if (!list || !list.length) return;
+        list.forEach(r => this.uthPayBot(r.id));
+        this.botSummary('本局', list);
+      },
+      // 三公（頭 3 隻）／牛牛（5 隻）：每個階段只計一次
+      sgnnPayBots(stage, quiet) {
+        const S = this.sgnn, bank = S.botBank, n = stage === 'nn' ? 5 : 3;
+        if (!bank || bank.sess !== Net.sessionNo || (S.bankerCards || []).length < n) return 0;
+        const paid = S.botPaid || (S.botPaid = {});
+        if (paid[stage]) return 0;
+        paid[stage] = true;
+        const ev = h => stage === 'nn' ? evalNN(h.slice(0, 5)) : evalSG(h.slice(0, 3));
+        const b = ev(S.bankerCards);
+        const list = Object.entries(bank.seats).filter(([id]) => (S.rHands[id] || []).length >= n).map(([id, s]) => {
+          const bet = Number(s.bets[stage]) || 0, p = ev(S.rHands[id]), c = cmpEv(p, b);
+          const net = c > 0 ? bet * p.mult : (c < 0 ? -bet * b.mult : 0);
+          const det = net > 0 ? [{ spotKey: stage, win: net, mult: p.mult, label: p.mult > 1 ? `${p.name} ×${p.mult}` : '1:1' }] : [];
+          const keep = stage === 'sg' ? { sg: c > 0 ? 'win' : (c < 0 ? 'lose' : 'push'), nn: 'keep' } : undefined;
+          return { id, seat: s.seat, name: s.name, hand: p.name, net, det, keep };
+        }).sort((x, y) => x.seat - y.seat);
+        list.forEach(r => this.botPay(r, quiet));
+        if (!quiet && list.length) this.botSummary(stage === 'nn' ? '牛牛：' : '三公：', list);
+        return -list.reduce((a, r) => a + r.net, 0);
+      },
+      // 未入晒帳就開下一局（德州巡枱未行完）→ 即刻入
+      flushBotBank() {
+        const U = this.uth, S = this.sgnn;
+        let total = 0;
+        if (U && U.stage === 'done') { this.uthPrepareBots(); (U.botResults || []).forEach(r => { total += this.uthPayBot(r.id, true); }); }
+        if (S && S.phase !== 'bet') total += this.sgnnPayBots('sg', true) + this.sgnnPayBots('nn', true);
+        if (total) setTimeout(() => toast(`👑 上局電腦閒家結算：莊家淨${total >= 0 ? '贏' : '賠'} ${fmt$(Math.abs(total))}`, total >= 0 ? 'green' : 'red'), 2300);
+      },
+
       // 開新一局前先處理未完嘅注：已派牌未開嘅牛牛照牌結算；未派牌嘅注碼退返（以前會無聲無息咁消失）
       releaseOpenStakes() {
+        this.flushBotBank();
         const sum = o => Object.values(o || {}).reduce((a, b) => a + (Number(b) || 0), 0);
         // 德州：開牌巡枱未行完莊家就開咗下一局 → 錢唔可以跟住動畫一齊冇咗，即刻照牌結算
         const U = this.uth;
@@ -10025,6 +10105,7 @@
         if (Net.connected && Net.isBanker()) {
           const hMap = {};
           Net.peers.forEach(p => { if (p.id !== Net.myId && p.seat > 0) { const h = [deck.pop(), deck.pop()]; hMap[p.id] = h; this.uth.rHands[p.id] = h; this.uth.rActs[p.id] = 'wait'; } });
+          this.uth.botBank = this.botSeats(); this.uth.botResults = null;
           Net.send({ type: 'game_pkt', g: 'uth', act: 'deal', hMap, board: this.uth.board, dealerCards: this.uth.dealerCards });
           { const U = Game.uth; setTimeout(() => { if (Game.uth === U) Game.uthStartStreetQueue('preflop'); }, 750); }
         } else if (!Net.connected) {
@@ -10196,6 +10277,7 @@
           if (p) {
             if (!p.bets) p.bets = {};
             p.bets.play = playAmt;
+            { const bs = this.uth.botBank && this.uth.botBank.seats[pid]; if (bs) bs.bets.play = playAmt; }
             if (p.isBot && !Net.isLocalSolo && Net.isHost) Net.send({ type: 'peer_upd', player: p });
           }
           if (pid === Net.myId && !this.uth.lockedPlay) {
@@ -10300,7 +10382,8 @@
             World3D.updateCameraPOV();
             this.showComboHighlight(`✨ ${s.seat}號 ${s.name} 最終五張組合：【${sEv.name}】`, sEv, this.uth.rHands[s.id], '公');
             Sound.flip();
-            toast(`🔍 ${s.seat}號 ${s.name} 開牌：【${sEv.name}】（${c > 0 ? '贏莊家' : (c === 0 ? '平手' : '負莊家')}）`, c >= 0 ? 'green' : 'gold');
+            this.uthPayBot(s.id);
+            toast(`🔍 ${s.seat}號 ${s.name} 開牌：【${sEv.name}】（${this.uth.rActs[s.id] === 'fold' ? '已棄牌' : (c > 0 ? '贏莊家' : (c === 0 ? '平手' : '負莊家'))}）`, c >= 0 ? 'green' : 'gold');
             this.render();
           }, delay);
           delay += 2650;
@@ -10333,7 +10416,8 @@
           if (Net.isAIBanker()) {
             this.uthRunShowdownTour(() => { this.uthSettle(this.uth.folded); });
           } else {
-            this.uthRunShowdownTour();
+            this.uthPrepareBots();
+            this.uthRunShowdownTour(() => this.uthBankerSummary());
           }
         } else {
           Sound.flip();
@@ -10353,6 +10437,50 @@
           }, 2400);
         }
       },
+      // 德州派彩（Ante／Blind／Trips／Play）
+      uthPayout(bets, pEv, dEv, folded) {
+        let ret = 0; const lines = []; const spotDetails = [];
+        if (!folded) {
+          const c = cmpEv(pEv, dEv);
+          if (dEv.cat < 1) {
+            ret += bets.ante;
+            lines.push(`Ante：莊家 ${dEv.name} 不成牌退回`);
+          } else if (c > 0) {
+            ret += bets.ante * 2;
+            spotDetails.push({ spotKey: 'ante', win: bets.ante, mult: 1, label: 'Ante 1:1' });
+            lines.push(`Ante：贏 1:1 (+${fmt$(bets.ante)})`);
+          } else if (c === 0) { ret += bets.ante; lines.push('Ante：平手退回'); }
+          else lines.push(`Ante：負莊家 (-${fmt$(bets.ante)})`);
+
+          if (c > 0) {
+            ret += bets.play * 2;
+            spotDetails.push({ spotKey: 'play', win: bets.play, mult: 1, label: 'Play 1:1' });
+            lines.push(`Play：${pEv.name} 勝 ${dEv.name} 1:1 (+${fmt$(bets.play)})`);
+            const br = { 4:1, 5:1.5, 6:3, 7:10, 8:50, 9:500 }[pEv.cat] || 0;
+            const bWin = Math.round(bets.blind * br);
+            ret += bets.blind + bWin;
+            if (bWin > 0) {
+              spotDetails.push({ spotKey: 'blind', win: bWin, mult: br, label: `${pEv.name} ×${br}` });
+              lines.push(`Blind 獎金：【${pEv.name}】×${br} (+${fmt$(bWin)})`);
+            } else {
+              lines.push('Blind：未達順子退回');
+            }
+          } else if (c === 0) { ret += bets.play + bets.blind; lines.push('Play & Blind：平手退回'); }
+          else lines.push(`Play & Blind：負莊家 (-${fmt$(bets.play + bets.blind)})`);
+        } else lines.push('已棄牌');
+        if (bets.trips > 0 && !folded) {
+          const tr = { 3:3, 4:4, 5:7, 6:8, 7:30, 8:40, 9:50 }[pEv.cat] || 0;
+          if (tr > 0) {
+            const tWin = bets.trips * tr;
+            ret += bets.trips + tWin;
+            spotDetails.push({ spotKey: 'trips', win: tWin, mult: tr, label: `${pEv.name} ×${tr}` });
+            lines.push(`Trips 獎金：【${pEv.name}】×${tr} (+${fmt$(tWin)})`);
+          } else {
+            lines.push(`Trips：未達三條 (-${fmt$(bets.trips)})`);
+          }
+        }
+        return { ret, lines, spotDetails };
+      },
       uthSettle(folded) {
         if (this.uth.settled) return;   // 每局只結算一次
         this.uth.settled = true;
@@ -10363,46 +10491,7 @@
           if (w > 0) { App.setBankroll(App.bankroll + w); toast(`↩️ 今局冇收齊牌，注碼 ${fmt$(w)} 已退返`, 'gold'); }
           this.render(); return;
         }
-        let ret = 0; const lines = []; const spotDetails = [];
-        if (!folded) {
-          const c = cmpEv(pEv, dEv);
-          if (dEv.cat < 1) {
-            ret += this.uth.bets.ante;
-            lines.push(`Ante：莊家 ${dEv.name} 不成牌退回`);
-          } else if (c > 0) {
-            ret += this.uth.bets.ante * 2;
-            spotDetails.push({ spotKey: 'ante', win: this.uth.bets.ante, mult: 1, label: 'Ante 1:1' });
-            lines.push(`Ante：贏 1:1 (+${fmt$(this.uth.bets.ante)})`);
-          } else if (c === 0) { ret += this.uth.bets.ante; lines.push('Ante：平手退回'); }
-          else lines.push(`Ante：負莊家 (-${fmt$(this.uth.bets.ante)})`);
-
-          if (c > 0) {
-            ret += this.uth.bets.play * 2;
-            spotDetails.push({ spotKey: 'play', win: this.uth.bets.play, mult: 1, label: 'Play 1:1' });
-            lines.push(`Play：${pEv.name} 勝 ${dEv.name} 1:1 (+${fmt$(this.uth.bets.play)})`);
-            const br = { 4:1, 5:1.5, 6:3, 7:10, 8:50, 9:500 }[pEv.cat] || 0;
-            const bWin = Math.round(this.uth.bets.blind * br);
-            ret += this.uth.bets.blind + bWin;
-            if (bWin > 0) {
-              spotDetails.push({ spotKey: 'blind', win: bWin, mult: br, label: `${pEv.name} ×${br}` });
-              lines.push(`Blind 獎金：【${pEv.name}】×${br} (+${fmt$(bWin)})`);
-            } else {
-              lines.push('Blind：未達順子退回');
-            }
-          } else if (c === 0) { ret += this.uth.bets.play + this.uth.bets.blind; lines.push('Play & Blind：平手退回'); }
-          else lines.push(`Play & Blind：負莊家 (-${fmt$(this.uth.bets.play + this.uth.bets.blind)})`);
-        } else lines.push('已棄牌');
-        if (this.uth.bets.trips > 0 && !folded) {
-          const tr = { 3:3, 4:4, 5:7, 6:8, 7:30, 8:40, 9:50 }[pEv.cat] || 0;
-          if (tr > 0) {
-            const tWin = this.uth.bets.trips * tr;
-            ret += this.uth.bets.trips + tWin;
-            spotDetails.push({ spotKey: 'trips', win: tWin, mult: tr, label: `${pEv.name} ×${tr}` });
-            lines.push(`Trips 獎金：【${pEv.name}】×${tr} (+${fmt$(tWin)})`);
-          } else {
-            lines.push(`Trips：未達三條 (-${fmt$(this.uth.bets.trips)})`);
-          }
-        }
+        const { ret, lines, spotDetails } = this.uthPayout(this.uth.bets, pEv, dEv, folded);
         App.setBankroll(App.bankroll + ret);
         const net = ret - w;
         if (!Net.connected) { Ledger.applyDelta(Net.myId, net); Ledger.applyDelta('HOUSE', -net); }
@@ -10455,6 +10544,7 @@
           });
           this.sgnn.playerCards = this.sgnn.rHands[Net.myId] || [this.sgnn.deck.pop(), this.sgnn.deck.pop(), this.sgnn.deck.pop()];
           Net.send({ type: 'game_pkt', g: 'sgnn', act: 'deal_sg', bankerCards: this.sgnn.bankerCards, rHands: this.sgnn.rHands });
+          if (Net.isBanker()) { this.sgnn.botBank = this.botSeats(); this.sgnn.botPaid = {}; }
           if (Net.isAIBanker() || fromAI) {
             // AI 莊家：等大家睇完三公（甩牌模式等耐啲），之後自動派牛牛
             clearTimeout(this._aiNNTimer);
@@ -10469,13 +10559,14 @@
         this.sgnn.revealed = App.squeeze ? new Set() : new Set([0, 1, 2]);
         this.sgnn.phase = App.squeeze ? 'sg_peek' : 'sg_done';
         World3D.noMoreBetsWave = 1; World3D.dealWave = 1; Sound.card();
-        if (!App.squeeze && !(Net.connected && Net.isBanker())) this.sgnnSettleSG(); else this.render();
+        if (!App.squeeze && !(Net.connected && Net.isBanker())) this.sgnnSettleSG(); else { this.render(); if (!App.squeeze) this.sgnnPayBots('sg'); }
       },
       sgnnSettleSG() {
         if (this.sgnn.phase !== 'sg_peek' && this.sgnn.phase !== 'sg_done') return;
         if (!this.sgnn.playerCards || this.sgnn.playerCards.length < 3 || !this.sgnn.bankerCards || this.sgnn.bankerCards.length < 3) { this.render(); return; }
         if (this.sgnn.sgSettled) { this.sgnn.revealed = new Set([0, 1, 2]); this.sgnn.phase = 'sg_done'; this.render(); return; }
         this.sgnn.revealed = new Set([0, 1, 2]); this.sgnn.phase = 'sg_done';
+        this.sgnnPayBots('sg');
         if (Net.connected && Net.isBanker() && !(this.sgnn.bets.sg > 0)) { this.render(); return; }   // 莊家只係睇牌，唔使自己同自己結算
         this.sgnn.sgSettled = true;
         const p = evalSG(this.sgnn.playerCards), b = evalSG(this.sgnn.bankerCards), c = cmpEv(p, b);
@@ -10496,6 +10587,8 @@
         if (this.sgnn.phase !== 'sg_done' && this.sgnn.phase !== 'sg_peek') return;
         clearTimeout(this._aiNNTimer);
         if (this.sgnn.phase === 'sg_peek') this.sgnnSettleSG();   // 未開三公就先結算三公
+        this.sgnnPayBots('sg');
+        if (this.sgnn.botBank && World3D.seatResults) Object.values(this.sgnn.botBank.seats).forEach(s => { delete World3D.seatResults[s.seat]; });   // 三公嘅數唔好留喺牛牛嗰輪
         if (!this.sgnn.deck || this.sgnn.deck.length < 10) this.sgnn.deck = createDeck();
         this.sgnn.bankerCards.push(this.sgnn.deck.pop(), this.sgnn.deck.pop());
         if (this.sgnn.rHands) {
@@ -10516,13 +10609,14 @@
         this.sgnn.phase = App.squeeze ? 'nn_peek' : 'nn_done';
         document.getElementById('hudResultPill').classList.add('hidden');
         World3D.noMoreBetsWave = 1; World3D.dealWave = 1; Sound.card();
-        if (!App.squeeze && !(Net.connected && Net.isBanker())) this.sgnnSettleNN(); else this.render();
+        if (!App.squeeze && !(Net.connected && Net.isBanker())) this.sgnnSettleNN(); else { this.render(); if (!App.squeeze) this.sgnnPayBots('nn'); }
       },
       sgnnSettleNN() {
         if (this.sgnn.phase !== 'nn_peek' && this.sgnn.phase !== 'nn_done') return;
         if (!this.sgnn.playerCards || this.sgnn.playerCards.length < 5 || !this.sgnn.bankerCards || this.sgnn.bankerCards.length < 5) { this.render(); return; }
         if (this.sgnn.nnSettled) { this.sgnn.revealed = new Set([0, 1, 2, 3, 4]); this.sgnn.phase = 'nn_done'; this.render(); return; }
         this.sgnn.revealed = new Set([0, 1, 2, 3, 4]); this.sgnn.phase = 'nn_done';
+        this.sgnnPayBots('nn');
         if (Net.connected && Net.isBanker() && !(this.sgnn.bets.nn > 0)) { this.render(); return; }
         this.sgnn.nnSettled = true;
         const p = evalNN(this.sgnn.playerCards), b = evalNN(this.sgnn.bankerCards), c = cmpEv(p, b);
