@@ -121,3 +121,9 @@ npx vercel --prod
 
 ## 鳴謝
 玩法參考香港桌遊《9UPPER》；題庫、畫面同程式都係自己整嘅，同原版冇關係。頭像：Google [Quick, Draw! Dataset](https://github.com/googlecreativelab/quickdraw-dataset)（CC BY 4.0）。字體：WDXL Lubrifont TC、Chiron GoRound TC、LXGW WenKai TC（SIL OFL）。
+
+---
+
+# 🎁 抽獎（`/lucky`）
+
+最簡單嘅抽獎：入名（一行一個）→ 撳「抽！」。抽中咗嘅名會由箱入面攞走，唔會再抽中第二次；閂咗再開，啲名同抽中紀錄都仲喺度（只係存喺你部機）。上線之後網址係 `https://你個網址/lucky`。

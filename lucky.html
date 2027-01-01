@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<title>抽獎</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark;--wall:light-dark(#ffcd1c,#2a090c);--title:light-dark(#3a070b,#ffd95a);--lid:light-dark(#f2404c,#c9202c);--box:light-dark(#cf1827,#9c111c);--panel:light-dark(#a90f1c,#760b14);--ink:#22060a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;min-height:100svh;background:var(--box);color:#fff;font:500 17px/1.5 "Chiron GoRound TC","PingFang HK","Noto Sans HK","Microsoft JhengHei",sans-serif;overflow-x:clip}
+:focus-visible{outline:4px solid #fff;outline-offset:3px}
+
+/* 上半：黃色牆，張飛由箱面條罅度彈出嚟 */
+header{position:relative;height:clamp(300px,48svh,460px);background:var(--wall);overflow:hidden;text-align:center}
+h1{margin:0;padding-top:16px;font-size:34px;line-height:1.1;font-weight:900;color:var(--title)}
+.lid{position:absolute;inset:auto -20px 0;height:56px;background:var(--lid)}
+.lid::after{content:"";position:absolute;inset:18px max(20px + 4vw,50% - 330px);border-radius:20px;background:var(--ink)}
+.clip{position:absolute;inset:66px 0 28px;overflow:hidden}
+.ticket{display:flex;flex-direction:column;width:min(82vw,600px);height:calc(100% + 40px);margin:auto;padding-bottom:40px;background:#fff;color:var(--ink);border-radius:14px 14px 0 0;transform:translateY(6px);transition:transform .5s cubic-bezier(.2,1.5,.4,1);
+  mask:radial-gradient(circle 13px at 0 52px,#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 13px at 100% 52px,#0000 97%,#000) right/51% 100% no-repeat}
+#tag{flex:none;height:52px;line-height:52px;margin:0 22px;border-bottom:3px dashed #d9c9cb;font-weight:900;color:#c11422}
+.area{flex:1;min-height:0;display:grid;place-items:center;margin:4px 16px 16px}
+#who{display:block;width:100%;line-height:1.2;font-weight:900;overflow-wrap:anywhere;text-wrap:balance}
+header i{position:absolute;top:-20px;width:10px;height:16px;animation:fall 1.7s ease-in both}
+@keyframes fall{to{transform:translateY(520px) rotate(700deg)}}
+
+/* 下半：個箱 */
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px 28px;max-width:1000px;margin:auto;padding:20px 20px 40px}
+button{font:inherit;cursor:pointer;touch-action:manipulation}
+#go{grid-column:1/-1;height:84px;margin-bottom:7px;border:0;border-radius:20px;background:#ffcd1c;color:#3a070b;font-size:40px;font-weight:900;box-shadow:0 7px 0 var(--panel)}
+#go:active{transform:translateY(5px);box-shadow:0 2px 0 var(--panel)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;margin-bottom:6px}
+.row label,h2{margin:0;font-size:20px;font-weight:900}
+textarea,.won{display:block;width:100%;height:230px;padding:14px 16px;border:0;border-radius:14px;font:inherit;font-size:18px}
+textarea{background:#fff;color:var(--ink);resize:none}
+textarea::placeholder{color:#8a7376;opacity:1}
+.won{overflow-y:auto;background:var(--panel)}
+.won p,ol{margin:0}ol{padding-left:1.8em}li{overflow-wrap:anywhere}
+#back{min-height:44px;padding:0;border:0;background:none;color:#fff;font-size:16px;text-decoration:underline;text-underline-offset:4px}
+
+/* 撳咗抽：張飛跌返落箱，個箱搖幾下 */
+.busy .ticket{transform:translateY(105%);transition:transform .22s ease-in}
+.busy .lid,.busy main{animation:shake .17s linear .2s 6}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header id="wall">
+  <h1>抽獎</h1>
+  <div class="lid"></div>
+  <div class="clip"><div class="ticket">
+    <div id="tag">抽獎券</div>
+    <div class="area" id="area"><output id="who">邊個中？</output></div>
+  </div></div>
+</header>
+<main>
+  <button id="go" type="button">抽！</button>
+  <section>
+    <div class="row"><label for="names">入名，一行一個</label><span id="left">0 個名</span></div>
+    <textarea id="names" placeholder="阿明&#10;阿欣&#10;大文" autocomplete="off" spellcheck="false"></textarea>
+  </section>
+  <section>
+    <div class="row"><h2>抽中咗</h2><button id="back" type="button" hidden>全部放返入箱</button></div>
+    <div class="won" tabindex="0" aria-label="抽中咗"><p id="none">抽中嘅名會排喺度，唔會再抽中第二次。</p><ol id="won"></ol></div>
+  </section>
+</main>
+<script>
+{
+const $ = id => document.getElementById(id);
+const names = $('names'), who = $('who'), back = $('back');
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+let won = [], busy = false, sure = 0;
+
+// 格仔入面嘅名 = 仲喺箱入面嘅名。第一次抽之前，一行過「阿明、阿欣」都識拆開
+function pool() {
+  let list = names.value.split('\n').map(s => s.trim()).filter(Boolean);
+  if (!won.length && list.length === 1) list = list[0].split(/[,，、]/).map(s => s.trim()).filter(Boolean);
+  return list;
+}
+
+// 每個名機會一樣
+function pick(n) {
+  const a = new Uint32Array(1), top = 2 ** 32 - (2 ** 32) % n;
+  do crypto.getRandomValues(a); while (a[0] >= top);
+  return a[0] % n;
+}
+
+// 名長就自動縮細，盡量一行過
+function fit() {
+  who.style.whiteSpace = 'nowrap';
+  for (let s = 150; s >= 14; s -= 4) {
+    who.style.fontSize = s + 'px';
+    if (who.scrollWidth <= who.clientWidth && who.scrollHeight <= $('area').clientHeight) return;
+    if (s < 44) who.style.whiteSpace = 'normal';
+  }
+}
+
+function say(tag, text) { $('tag').textContent = tag; who.textContent = text; fit(); }
+
+function show() {
+  $('left').textContent = pool().length + ' 個名';
+  $('won').replaceChildren(...won.map(w => Object.assign(document.createElement('li'), { textContent: w })));
+  $('none').hidden = won.length > 0;
+  back.hidden = !won.length;
+  try { localStorage.lucky = JSON.stringify({ names: names.value, won }); } catch {}
+}
+
+function confetti() {
+  for (let i = 0; i < 40; i++) {
+    const p = $('wall').appendChild(document.createElement('i'));
+    p.style.cssText = `left:${Math.random() * 100}%;background:${['#e0202f', '#fff', '#1f6bff', '#ff7ab8'][i % 4]};animation-delay:${Math.random() * .5}s`;
+    p.onanimationend = () => p.remove();
+  }
+}
+
+$('go').onclick = () => {
+  if (busy) return;
+  const list = pool();
+  if (!list.length) {
+    say(won.length ? '箱入面冇名剩' : '箱入面未有名', won.length ? '抽晒喇' : '入名先');
+    names.focus();
+    return;
+  }
+  busy = names.readOnly = true;
+  names.blur();
+  scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' });
+  document.body.classList.add('busy');
+  setTimeout(() => {
+    won.push(...list.splice(pick(list.length), 1));
+    names.value = list.join('\n');
+    show();
+    say(`第 ${won.length} 個抽中`, won.at(-1));
+    document.body.classList.remove('busy');
+    busy = names.readOnly = false;
+    if (!calm) confetti();
+  }, calm ? 0 : 1300);
+};
+
+// 要撳兩次先清，費事撳錯冇咗紀錄
+back.onclick = () => {
+  if (busy) return;
+  const ask = on => { clearTimeout(sure); sure = on ? setTimeout(ask, 3000) : 0; back.textContent = on ? '再撳一次就清' : '全部放返入箱'; };
+  if (!sure) return ask(true);
+  ask();
+  names.value = [...pool(), ...won].join('\n');
+  won = [];
+  show();
+  say('抽獎券', '邊個中？');
+};
+
+names.oninput = show;
+addEventListener('resize', fit);
+document.fonts?.addEventListener('loadingdone', fit);
+
+// 閂咗再開，啲名同紀錄仲喺度
+try { const s = JSON.parse(localStorage.lucky); names.value = s.names || ''; won = s.won || []; } catch {}
+show();
+won.length ? say(`第 ${won.length} 個抽中`, won.at(-1)) : fit();
+}
+</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@500;900&display=swap">
+</body>
+</html>
